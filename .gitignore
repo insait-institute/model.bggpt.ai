@@ -27,3 +27,5 @@ pnpm-lock.yaml
 # source materials (not for repo)
 INSAIT Branding Materials*/
 *.docx
+# Cloud Run review deployment password
+deploy/cloudrun/.review-password

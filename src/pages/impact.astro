@@ -1,0 +1,140 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import OrgCard from '~/components/impact/OrgCard.astro';
+import Testimonials from '~/components/impact/Testimonials.astro';
+import MoreCard from '~/components/impact/MoreCard.astro';
+
+import { intro, usage, sections, publicSector, enterprises, education } from '~/data/impact';
+
+const metadata = {
+  title: 'Impact',
+};
+
+const langs = ['en', 'bg'] as const;
+const langAttrs = (lang: 'en' | 'bg') =>
+  lang === 'en' ? { 'data-lang-en': true, style: 'display:none' } : { 'data-lang-bg': true };
+
+const h2Class = 'scroll-mt-24 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-ink';
+const sectionClass = 'mt-[72px] border-t border-line pt-10';
+const multiGrid = 'mt-8 grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))]';
+---
+
+<Layout metadata={metadata}>
+  <section class="not-prose mx-auto max-w-site px-4 pb-24 pt-14 md:px-6">
+    <!-- Intro -->
+    {
+      langs.map((lang) => (
+        <div class="max-w-[760px]" {...langAttrs(lang)}>
+          <div class="eyebrow">{intro[lang].eyebrow}</div>
+          <h1 class="mt-2 text-[clamp(30px,4vw,44px)] font-semibold leading-tight tracking-[-0.025em] text-ink">
+            {intro[lang].title}
+          </h1>
+          <div class="mt-6 h-0.5 w-10 rounded-full bg-accent" aria-hidden="true" />
+          <p class="mt-6 text-lg leading-relaxed text-ink-2">{intro[lang].text}</p>
+        </div>
+      ))
+    }
+
+    <!-- Usage at a glance -->
+    <div class="mt-10 grid overflow-hidden rounded-panel border border-line sm:grid-cols-3">
+      {
+        usage.map((item, i) => (
+          <div class:list={['bg-surface p-6', { 'border-t border-line sm:border-l sm:border-t-0': i > 0 }]}>
+            {langs.map((lang) => (
+              <div {...langAttrs(lang)}>
+                <div class="text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink">{item.value[lang]}</div>
+                <p class="mt-2 text-sm text-ink-2">{item.label[lang]}</p>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Public sector -->
+    <div class:list={[sectionClass, 'scroll-mt-20']} id="public-sector">
+      {
+        langs.map((lang) => (
+          <div {...langAttrs(lang)}>
+            <h2 class={h2Class}>{sections.public[lang].title}</h2>
+            <p class="mt-2 max-w-[640px] text-base text-ink-2">{sections.public[lang].text}</p>
+          </div>
+        ))
+      }
+      <div class={multiGrid}>
+        {publicSector.map((org) => <OrgCard org={org} />)}
+      </div>
+      <MoreCard copy={sections.public} />
+    </div>
+
+    <!-- Education -->
+    <div class:list={[sectionClass, 'scroll-mt-20']} id="education">
+      {
+        langs.map((lang) => (
+          <div {...langAttrs(lang)}>
+            <h2 class={h2Class}>{education[lang].title}</h2>
+            <p class="mt-2 max-w-[640px] text-base text-ink-2">{education[lang].text}</p>
+            <div class="mt-8 grid gap-4 md:grid-cols-2">
+              {education.stats.map((stat) => (
+                <div class="flex flex-col rounded-panel border border-line bg-surface p-6 md:p-8">
+                  <div class="text-[56px] font-semibold leading-none tracking-[-0.03em] text-ink tabular-nums">
+                    {stat.value[lang]}
+                  </div>
+                  <p class="mt-3 max-w-[360px] text-[17px] leading-snug text-ink-2">{stat.label[lang]}</p>
+                  <div class="mt-6 border-t border-line pt-4 text-[13px] text-muted">
+                    {education[lang].sourceLabel}:{' '}
+                    {stat.source.href ? (
+                      <a
+                        href={stat.source.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 text-ink-2 underline decoration-line-strong underline-offset-[3px] hover:decoration-ink-2"
+                      >
+                        {stat.source.name[lang]}
+                        <Icon name="tabler:arrow-up-right" class="h-3.5 w-3.5" />
+                      </a>
+                    ) : (
+                      <span class="text-ink-2">{stat.source.name[lang]}</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Enterprises -->
+    <div class:list={[sectionClass, 'scroll-mt-20']} id="enterprises">
+      {
+        langs.map((lang) => (
+          <div {...langAttrs(lang)}>
+            <h2 class={h2Class}>{sections.enterprise[lang].title}</h2>
+            <p class="mt-2 max-w-[640px] text-base text-ink-2">{sections.enterprise[lang].text}</p>
+          </div>
+        ))
+      }
+      <div class={enterprises.length > 1 ? multiGrid : 'mt-8 grid gap-4'}>
+        {enterprises.map((org) => <OrgCard org={org} wide={enterprises.length === 1} />)}
+      </div>
+      <MoreCard copy={sections.enterprise} />
+    </div>
+
+    <!-- SMEs -->
+    <div class:list={[sectionClass, 'scroll-mt-20']} id="smes">
+      {
+        langs.map((lang) => (
+          <div {...langAttrs(lang)}>
+            <h2 class={h2Class}>{sections.sme[lang].title}</h2>
+            <p class="mt-2 max-w-[640px] text-base text-ink-2">{sections.sme[lang].text}</p>
+          </div>
+        ))
+      }
+      <div class="mt-8">
+        <Testimonials />
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,11 +1,14 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import Button from '~/components/ui/Button.astro';
 import Image from '~/components/common/Image.astro';
-import { hero } from '~/i18n/translations';
+import { hero, modelFamily } from '~/i18n/translations';
 
-const huggingFaceHref =
-  'https://huggingface.co/collections/INSAIT-Institute/bggpt-gemma-3';
+const huggingFaceHref = 'https://huggingface.co/collections/INSAIT-Institute/bggpt-gemma-3';
+
+// TODO: point to the BgGPT 4 announcement post once it is public.
+const announcementHref = '/research#blog';
 
 const appStoreImg = '~/assets/images/app-store.png';
 const appStoreHref = 'https://apps.apple.com/us/app/bggpt/id6759053181';
@@ -17,73 +20,163 @@ const metadata = {
   title: 'BgGPT',
   ignoreTitleTemplate: true,
 };
+
+const btnClass = 'w-full sm:w-auto h-12 sm:h-11';
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero -->
-  <section class="relative not-prose">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="pt-12 md:pt-20">
-        <div class="text-center max-w-5xl mx-auto">
-          <h1 class="text-4xl md:text-5xl font-bold leading-tight tracking-tighter mb-4 font-heading dark:text-gray-200">
-            <span data-lang-en style="display:none" set:html={hero.en.title} />
-            <span data-lang-bg set:html={hero.bg.title} />
-          </h1>
-          <p class="text-xl text-muted mb-8 max-w-3xl mx-auto">
-            <span data-lang-en style="display:none" set:html={hero.en.subtitle} />
-            <span data-lang-bg set:html={hero.bg.subtitle} />
-          </p>
-          <div data-lang-en style="display:none">
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-              <Button variant="primary" text="Try BgGPT Chat" href="https://bggpt.ai" icon="tabler:message-chatbot" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-              <Button variant="secondary" text={hero.en.cta} href="https://bggpt.ai/contact?upgrade=true" icon="tabler:api" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-              <Button variant="secondary" text={hero.en.ctaSecondary} href={huggingFaceHref} icon="tabler:download" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-            </div>
-            <div class="mt-3 text-center">
-              <a href="/docs" class="text-sm text-muted hover:text-primary transition-colors">
-                Already have an API key? See documentation →
-              </a>
-            </div>
-          </div>
-          <div data-lang-bg>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-              <Button variant="primary" text="Чат с BgGPT" href="https://bggpt.ai" icon="tabler:message-chatbot" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-              <Button variant="secondary" text={hero.bg.cta} href="https://bggpt.ai/contact?upgrade=true" icon="tabler:api" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-              <Button variant="secondary" text={hero.bg.ctaSecondary} href={huggingFaceHref} icon="tabler:download" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-            </div>
-            <div class="mt-3 text-center">
-              <a href="/docs" class="text-sm text-muted hover:text-primary transition-colors">
-                Вече имате API ключ? Вижте документацията →
-              </a>
-            </div>
-          </div>
+  <section class="not-prose flex flex-col items-center px-4 pb-24 pt-14 text-center sm:px-6 md:pt-20">
+    <!-- Announcement -->
+    <a
+      href={announcementHref}
+      class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-surface py-[5px] pl-[5px] pr-3.5 text-sm font-medium text-ink-2 shadow-sm transition-colors hover:bg-selected"
+    >
+      <span class="rounded-full bg-accent/10 px-2.5 py-[3px] text-xs font-semibold text-accent">
+        <span data-lang-en style="display:none">New</span>
+        <span data-lang-bg>Ново</span>
+      </span>
+      <span class="whitespace-nowrap text-ink">
+        BgGPT <b class="font-bold text-brand">4</b>
+        <span data-lang-en style="display:none">is here</span>
+        <span data-lang-bg>е тук</span>
+      </span>
+      <span class="hidden whitespace-nowrap text-muted sm:inline">
+        <span data-lang-en style="display:none">Learn more</span>
+        <span data-lang-bg>Научете повече</span>
+      </span>
+      <Icon name="tabler:arrow-right" class="h-3.5 w-3.5 flex-none" />
+    </a>
+
+    <!-- Headline -->
+    <h1 class="mt-8 max-w-[820px] text-[clamp(30px,4vw,48px)] font-semibold leading-tight tracking-[-0.025em] text-ink">
+      <span data-lang-en style="display:none" set:html={hero.en.title} />
+      <span data-lang-bg set:html={hero.bg.title} />
+    </h1>
+
+    <div class="my-7 h-0.5 w-10 rounded-full bg-accent" aria-hidden="true"></div>
+
+    <p class="max-w-[720px] text-lg leading-relaxed text-ink-2 [&_strong]:font-semibold [&_strong]:text-ink">
+      <span data-lang-en style="display:none" set:html={hero.en.subtitle} />
+      <span data-lang-bg set:html={hero.bg.subtitle} />
+    </p>
+
+    <!-- CTAs -->
+    <div class="mt-9 w-full max-w-sm sm:max-w-none">
+      <div data-lang-en style="display:none">
+        <div class="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap">
+          <Button
+            variant="primary"
+            text="Try BgGPT Chat"
+            href="https://bggpt.ai"
+            icon="tabler:message-chatbot"
+            target="_blank"
+            class={btnClass}
+          />
+          <Button
+            variant="secondary"
+            text={hero.en.cta}
+            href="https://bggpt.ai/contact?upgrade=true"
+            icon="tabler:api"
+            target="_blank"
+            class={btnClass}
+          />
+          <Button
+            variant="secondary"
+            text={hero.en.ctaSecondary}
+            href={huggingFaceHref}
+            icon="tabler:download"
+            target="_blank"
+            class={btnClass}
+          />
         </div>
+        <a
+          href="/docs"
+          class="mt-[18px] inline-block text-sm text-muted underline decoration-line-strong underline-offset-[3px] transition-colors hover:text-ink-2 hover:decoration-ink-2"
+        >
+          Already have an API key? See documentation →
+        </a>
+      </div>
+      <div data-lang-bg>
+        <div class="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap">
+          <Button
+            variant="primary"
+            text="Чат с BgGPT"
+            href="https://bggpt.ai"
+            icon="tabler:message-chatbot"
+            target="_blank"
+            class={btnClass}
+          />
+          <Button
+            variant="secondary"
+            text={hero.bg.cta}
+            href="https://bggpt.ai/contact?upgrade=true"
+            icon="tabler:api"
+            target="_blank"
+            class={btnClass}
+          />
+          <Button
+            variant="secondary"
+            text={hero.bg.ctaSecondary}
+            href={huggingFaceHref}
+            icon="tabler:download"
+            target="_blank"
+            class={btnClass}
+          />
+        </div>
+        <a
+          href="/docs"
+          class="mt-[18px] inline-block text-sm text-muted underline decoration-line-strong underline-offset-[3px] transition-colors hover:text-ink-2 hover:decoration-ink-2"
+        >
+          Вече имате API ключ? Вижте документацията →
+        </a>
       </div>
     </div>
+
+    <!-- Model family -->
+    <div class="mt-24 w-full max-w-site border-t border-line pt-16 md:px-2">
+      {
+        (['en', 'bg'] as const).map((lang) => {
+          const t = modelFamily[lang];
+          return (
+            <div {...(lang === 'en' ? { 'data-lang-en': true, style: 'display:none' } : { 'data-lang-bg': true })}>
+              <div class="eyebrow">{t.eyebrow}</div>
+              <h2 class="mx-auto mt-2 max-w-[720px] text-[clamp(24px,3vw,32px)] font-semibold leading-tight tracking-[-0.02em] text-ink">
+                {t.title}
+              </h2>
+              <p class="mx-auto mt-4 max-w-[640px] text-base leading-relaxed text-ink-2">{t.intro}</p>
+              <div class="mt-10 grid gap-4 text-left md:grid-cols-3">
+                {t.features.map((f) => (
+                  <div class="rounded-panel border border-line bg-surface p-6">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-selected text-ink">
+                      <Icon name={f.icon} class="h-5 w-5" />
+                    </div>
+                    <h3 class="mt-4 text-[17px] font-semibold text-ink">{f.title}</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-ink-2">{f.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <!-- Mobile App -->
+    <div class="mt-24 flex w-full max-w-[560px] items-center gap-4">
+      <div class="h-px flex-1 bg-line"></div>
+      <span class="eyebrow whitespace-nowrap" data-lang-en style="display:none">Mobile app</span>
+      <span class="eyebrow whitespace-nowrap" data-lang-bg>Мобилно приложение</span>
+      <div class="h-px flex-1 bg-line"></div>
+    </div>
+    <p class="mt-4 text-base text-ink-2" data-lang-en style="display:none">Download our free app for iOS and Android</p>
+    <p class="mt-4 text-base text-ink-2" data-lang-bg>Изтеглете безплатното приложение на BgGPT за iOS и Android</p>
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+      <a href={googlePlayHref} target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">
+        <Image src={googlePlayImg} alt="Get it on Google Play" width={324} class="h-12 w-auto" />
+      </a>
+      <a href={appStoreHref} target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">
+        <Image src={appStoreImg} alt="Download on the App Store" width={324} class="h-12 w-auto" />
+      </a>
+    </div>
   </section>
-
-  <!-- Mobile App -->
-  <div class="text-center max-w-5xl mx-auto px-4 sm:px-6 mt-8 pb-6">
-    <div class="flex items-center gap-4 max-w-md mx-auto mb-4">
-      <div class="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
-      <span class="text-sm text-primary font-semibold uppercase tracking-wider whitespace-nowrap" data-lang-en style="display:none">Mobile app</span>
-      <span class="text-sm text-primary font-semibold uppercase tracking-wider whitespace-nowrap" data-lang-bg>Мобилно приложение</span>
-      <div class="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
-    </div>
-    <p class="text-xl text-muted mb-5 max-w-3xl mx-auto" data-lang-en style="display:none">
-      Download our free app for iOS and Android
-    </p>
-    <p class="text-xl text-muted mb-5 max-w-3xl mx-auto" data-lang-bg>
-      Изтеглете безплатното приложение на BgGPT за iOS и Android
-    </p>
-    <div class="flex justify-center items-center gap-4">
-      <a href={googlePlayHref} target="_blank" rel="noopener noreferrer" class="transition hover:opacity-80">
-        <Image src={googlePlayImg} alt="Get it on Google Play" width={180} />
-      </a>
-      <a href={appStoreHref} target="_blank" rel="noopener noreferrer" class="transition hover:opacity-80">
-        <Image src={appStoreImg} alt="Download on the App Store" width={180} />
-      </a>
-    </div>
-  </div>
-
 </Layout>

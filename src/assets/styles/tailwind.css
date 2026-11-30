@@ -1,32 +1,96 @@
+@font-face {
+  font-family: 'FiraGO';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/FiraGO-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'FiraGO';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/FiraGO-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'FiraGO';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/FiraGO-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'FiraGO';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/FiraGO-Bold.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .bg-page {
-    background-color: var(--aw-color-bg-page);
+/* ------------------------------------------------------------------
+   Design tokens (2026 facelift). RGB triplets so they take alpha.
+   Dark mode = `.dark` on <html>.
+   ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    --c-app: 243 243 246; /* #F3F3F6 header, footer, docs sidebar ground */
+    --c-surface: 255 255 255; /* #FFFFFF page body, cards */
+    --c-field: 255 255 255; /* #FFFFFF inputs */
+    --c-line: 226 225 232; /* #E2E1E8 hairlines, card borders */
+    --c-line-strong: 220 219 227; /* #DCDBE3 outline-button borders */
+    --c-selected: 239 238 245; /* #EFEEF5 active chips, callouts, inline code */
+    --c-ink: 28 26 38; /* #1C1A26 primary text */
+    --c-ink-2: 71 67 89; /* #474359 secondary text, nav, icons */
+    --c-muted: 107 104 122; /* #6B687A captions, labels, meta */
+    --c-on-ink: 255 255 255;
+
+    --c-brand: 242 92 84; /* #F25C54 logo coral: version numbers */
+    --c-accent: 214 58 51; /* #D63A33 text accent */
+    --c-accent-btn: 214 58 51; /* #D63A33 primary CTA fill */
+    --c-accent-btn-hover: 184 46 40; /* #B82E28 */
+
+    --header-h: 64px;
   }
-  .bg-dark {
-    background-color: var(--aw-color-bg-page-dark);
+
+  .dark {
+    --c-app: 15 14 20; /* #0F0E14 */
+    --c-surface: 23 22 30; /* #17161E */
+    --c-field: 30 29 39; /* #1E1D27 */
+    --c-line: 42 40 52; /* #2A2834 */
+    --c-line-strong: 58 56 70; /* #3A3846 */
+    --c-selected: 42 40 56; /* #2A2838 */
+    --c-ink: 237 236 242; /* #EDECF2 */
+    --c-ink-2: 196 194 207; /* #C4C2CF */
+    --c-muted: 154 151 168; /* #9A97A8 */
+    --c-on-ink: 19 18 25; /* #131219 */
+    --c-accent: 242 92 84; /* brighter coral for text on dark */
+    color-scheme: dark;
   }
-  .bg-light {
-    background-color: var(--aw-color-bg-page);
+
+  html {
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  .text-page {
-    color: var(--aw-color-text-page);
-  }
-  .text-muted {
-    color: var(--aw-color-text-muted);
+
+  ::selection {
+    background-color: rgb(var(--c-brand) / 0.2);
   }
 }
 
 @layer components {
+  /* Buttons ---------------------------------------------------------- */
   .btn {
-    @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-btn border border-line-strong bg-surface px-4 text-[15px] font-medium leading-none text-ink-2 no-underline transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20;
   }
 
   .btn-primary {
-    @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+    @apply btn border-transparent bg-accent-btn px-[18px] text-white shadow-sm hover:bg-accent-btn-hover hover:text-white;
   }
 
   .btn-secondary {
@@ -34,45 +98,56 @@
   }
 
   .btn-tertiary {
-    @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+    @apply btn border-transparent bg-transparent px-3 text-ink-2 hover:bg-ink/5 hover:text-ink;
+  }
+
+  /* Ghost icon button (theme toggle, social icons) */
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink-2 transition-colors hover:bg-ink/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/20;
+  }
+
+  /* Pills / tags */
+  .pill {
+    @apply inline-flex items-center rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink-2;
+  }
+
+  /* Section label / eyebrow */
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.04em] text-muted;
+  }
+
+  /* Callout */
+  .callout {
+    @apply flex items-start gap-2.5 rounded-lg bg-selected px-3 py-2.5 text-sm text-ink-2;
+  }
+
+  /* Inline code */
+  .code-inline {
+    @apply rounded border border-line bg-selected px-1.5 py-px font-mono text-[13px] font-normal text-ink;
   }
 }
 
-#header.scroll > div:first-child {
-  @apply bg-page md:bg-white/90 md:backdrop-blur-md;
-  box-shadow: 0 0.375rem 1.5rem 0 rgb(140 152 164 / 13%);
+/* ------------------------------------------------------------------
+   Header / mobile menu
+   ------------------------------------------------------------------ */
+#header.expanded {
+  @apply bg-app;
 }
-.dark #header.scroll > div:first-child,
-#header.scroll.dark > div:first-child {
-  @apply bg-page md:bg-[#030621e6] border-b border-gray-500/20;
-  box-shadow: none;
-}
-/* #header.scroll > div:last-child {
-  @apply py-3;
-} */
 
 #header.expanded nav {
   position: fixed;
-  top: 120px;
+  top: var(--header-h);
   left: 0;
   right: 0;
-  bottom: 70px !important;
-  padding: 0 12px;
-  border-top: 1px solid rgba(128, 128, 128, 0.15);
+  bottom: 72px !important;
+  padding: 12px;
+  border-top: 1px solid rgb(var(--c-line));
+  background-color: rgb(var(--c-app));
 }
 
-#header.expanded > div > div:last-child {
-  border-top: 1px solid rgba(128, 128, 128, 0.15);
-  background-color: var(--aw-color-bg-page);
-}
-.dark #header.expanded > div > div:last-child {
-  background-color: var(--aw-color-bg-page-dark);
-}
-
-.dropdown:focus .dropdown-menu,
-.dropdown:focus-within .dropdown-menu,
-.dropdown:hover .dropdown-menu {
-  display: block;
+#header.expanded [data-header-actions] {
+  border-top: 1px solid rgb(var(--c-line));
+  background-color: rgb(var(--c-app));
 }
 
 [astro-icon].icon-light > * {
@@ -83,15 +158,63 @@
   stroke-width: 2.4;
 }
 
-[data-aw-toggle-menu] path {
-  @apply transition;
-}
-[data-aw-toggle-menu].expanded g > path:first-child {
-  @apply -rotate-45 translate-y-[15px] translate-x-[-3px];
+/* ------------------------------------------------------------------
+   Code blocks (Shiki dual theme, background from tokens)
+   ------------------------------------------------------------------ */
+.astro-code,
+.astro-code span {
+  background-color: transparent !important;
 }
 
-[data-aw-toggle-menu].expanded g > path:last-child {
-  @apply rotate-45 translate-y-[-8px] translate-x-[14px];
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* ------------------------------------------------------------------
+   Blog post body
+   ------------------------------------------------------------------ */
+.prose-post {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.prose-post > ol {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: post-ol;
+}
+
+.prose-post > ol > li {
+  position: relative;
+  padding-left: 44px;
+  counter-increment: post-ol;
+}
+
+.prose-post > ol > li::before {
+  content: counter(post-ol);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgb(var(--c-selected));
+  color: rgb(var(--c-ink));
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Charts have white backgrounds; frame them so they sit well in dark mode too. */
+.prose-post img {
+  background: #fff;
 }
 
 /* To deprecated */

@@ -6,7 +6,7 @@ export interface Props {
   title: string;
   description: string;
   href: string;
-  image: ImageMetadata;
+  image?: ImageMetadata;
   source?: string;
 }
 
@@ -17,28 +17,33 @@ const { title, description, href, image, source } = Astro.props;
   href={href}
   target="_blank"
   rel="noopener noreferrer"
-  class="group block rounded-lg overflow-hidden shadow-lg dark:shadow-none dark:border dark:border-slate-700 bg-white dark:bg-slate-900 transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+  class="group flex flex-col overflow-hidden rounded-panel border border-line bg-surface text-ink transition-colors hover:border-ink-2/40"
 >
-  <div class="relative h-0 pb-[56.25%] overflow-hidden bg-gray-200 dark:bg-slate-800">
-    <Image
-      src={image}
-      class="absolute inset-0 object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
-      style="object-position: top;"
-      widths={[400, 800]}
-      width={800}
-      sizes="(max-width: 768px) 400px, 800px"
-      alt={title}
-      loading="lazy"
-      decoding="async"
-    />
+  <div class="flex aspect-video items-center justify-center overflow-hidden border-b border-line bg-app">
+    {
+      image ? (
+        <Image
+          src={image}
+          class="h-full w-full object-cover object-top"
+          widths={[400, 800]}
+          width={800}
+          sizes="(max-width: 768px) 400px, 800px"
+          alt={title}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span class="px-6 text-center text-2xl font-semibold tracking-[-0.02em] text-muted/70">{source}</span>
+      )
+    }
   </div>
-  <div class="p-5">
-    {source && (
-      <span class="text-xs font-medium text-primary uppercase tracking-wider">{source}</span>
-    )}
-    <h3 class="text-lg font-bold mt-1 mb-2 font-heading dark:text-slate-200 group-hover:text-primary transition-colors duration-200">
+  <div class="flex flex-col gap-2 p-5">
+    {source && <span class="eyebrow">{source}</span>}
+    <h3
+      class="text-[17px] font-semibold leading-snug decoration-line-strong underline-offset-[3px] group-hover:underline"
+    >
       {title}
     </h3>
-    <p class="text-muted dark:text-slate-400 text-sm line-clamp-3">{description}</p>
+    <p class="line-clamp-3 text-sm text-ink-2">{description}</p>
   </div>
 </a>

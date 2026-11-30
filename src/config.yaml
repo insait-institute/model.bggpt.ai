@@ -39,7 +39,8 @@ apps:
         index: true
 
     list:
-      isEnabled: true
+      # The blog list now lives on /research (section #blog); /blog redirects there.
+      isEnabled: false
       pathname: 'blog'
       robots:
         index: true

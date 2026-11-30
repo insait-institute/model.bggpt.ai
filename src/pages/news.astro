@@ -1,0 +1,18 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import NewsGrid from '~/components/news/NewsGrid.astro';
+
+const metadata = {
+  title: 'In the News',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="not-prose mx-auto max-w-site px-4 pb-24 pt-14 md:px-6">
+    <h1 class="text-[36px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+      <span data-lang-en style="display:none">In the News</span>
+      <span data-lang-bg>В медиите</span>
+    </h1>
+    <NewsGrid class="mt-8" />
+  </section>
+</Layout>

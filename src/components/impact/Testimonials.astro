@@ -1,0 +1,111 @@
+---
+import { Icon } from 'astro-icon/components';
+import { testimonials, sections, ctaHref } from '~/data/impact';
+
+const langs = ['en', 'bg'] as const;
+const langAttrs = (lang: 'en' | 'bg') =>
+  lang === 'en' ? { 'data-lang-en': true, style: 'display:none' } : { 'data-lang-bg': true };
+
+// 4 cards fit on desktop (3 quotes + the CTA card); arrows appear only when there are more.
+const cardClass =
+  'flex w-[85%] flex-none snap-start flex-col rounded-panel border border-line p-6 sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]';
+---
+
+<div class="relative" data-slider>
+  <div
+    class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pb-2 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+    data-slider-track
+  >
+    {
+      testimonials.map((item) => (
+        <figure class:list={[cardClass, 'bg-surface']}>
+          <Icon name="tabler:quote" class="h-6 w-6 text-muted/60" />
+          {langs.map((lang) => (
+            <blockquote class="mt-3 flex-1 text-[15px] leading-relaxed text-ink" {...langAttrs(lang)}>
+              {item.quote[lang]}
+            </blockquote>
+          ))}
+          <figcaption class="mt-5 border-t border-line pt-4 text-sm">
+            <span class="block font-semibold text-ink">{item.name}</span>
+            <span class="block text-muted">
+              {item.company}
+              {item.role && (
+                <>
+                  {', '}
+                  <span data-lang-en style="display:none">
+                    {item.role.en}
+                  </span>
+                  <span data-lang-bg>{item.role.bg}</span>
+                </>
+              )}
+            </span>
+          </figcaption>
+        </figure>
+      ))
+    }
+
+    <!-- CTA card -->
+    <div class:list={[cardClass, 'justify-between bg-app']}>
+      {
+        langs.map((lang) => (
+          <div class="flex flex-1 flex-col" {...langAttrs(lang)}>
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-selected text-ink">
+              <Icon name="tabler:message-plus" class="h-5 w-5" />
+            </div>
+            <h3 class="mt-4 text-[17px] font-semibold text-ink">{sections.sme[lang].ctaTitle}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">{sections.sme[lang].ctaText}</p>
+            <a
+              href={ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary mt-5 h-auto min-h-11 whitespace-normal py-2.5 text-center text-sm"
+            >
+              {sections.sme[lang].ctaButton}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="mt-4 hidden justify-end gap-2" data-slider-controls>
+    <button type="button" class="btn-icon border border-line" aria-label="Previous" data-slider-prev>
+      <Icon name="tabler:chevron-left" class="h-5 w-5" />
+    </button>
+    <button type="button" class="btn-icon border border-line" aria-label="Next" data-slider-next>
+      <Icon name="tabler:chevron-right" class="h-5 w-5" />
+    </button>
+  </div>
+</div>
+
+<script>
+  function initSliders() {
+    document.querySelectorAll<HTMLElement>('[data-slider]').forEach((slider) => {
+      if (slider.dataset.ready) return;
+      slider.dataset.ready = 'true';
+      const track = slider.querySelector<HTMLElement>('[data-slider-track]');
+      const controls = slider.querySelector<HTMLElement>('[data-slider-controls]');
+      if (!track || !controls) return;
+
+      const update = () => {
+        const overflowing = track.scrollWidth > track.clientWidth + 1;
+        // On touch screens swiping is enough; show arrows only on wider screens.
+        const wide = window.matchMedia('(min-width: 768px)').matches;
+        controls.style.display = overflowing && wide ? 'flex' : 'none';
+      };
+      const step = () => (track.firstElementChild as HTMLElement | null)?.offsetWidth ?? track.clientWidth;
+
+      slider.querySelector('[data-slider-prev]')?.addEventListener('click', () => {
+        track.scrollBy({ left: -(step() + 16) });
+      });
+      slider.querySelector('[data-slider-next]')?.addEventListener('click', () => {
+        track.scrollBy({ left: step() + 16 });
+      });
+
+      update();
+      new ResizeObserver(update).observe(track);
+    });
+  }
+
+  document.addEventListener('astro:page-load', initSliders);
+</script>

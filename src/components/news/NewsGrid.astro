@@ -1,0 +1,45 @@
+---
+import LinkCard from '~/components/ui/LinkCard.astro';
+import { news, type NewsItem, type OrgId } from '~/data/news';
+
+/**
+ * Grid of news cards in both languages. Use anywhere:
+ *   <NewsGrid />                 all news
+ *   <NewsGrid technical />       only technical write-ups
+ *   <NewsGrid org="evn" />       only articles about one organisation
+ *   <NewsGrid limit={3} />       the latest 3
+ */
+export interface Props {
+  technical?: boolean;
+  org?: OrgId;
+  limit?: number;
+  items?: NewsItem[];
+  class?: string;
+}
+
+const { technical, org, limit, items = news, class: className = '' } = Astro.props;
+
+let list = items;
+if (technical) list = list.filter((n) => n.technical);
+if (org) list = list.filter((n) => n.orgs?.includes(org));
+if (limit) list = list.slice(0, limit);
+
+const gridClass = `grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))] ${className}`;
+---
+
+{
+  list.length > 0 && (
+    <>
+      <div class={gridClass} data-lang-en style="display:none">
+        {list.map((item) => (
+          <LinkCard {...item.en} />
+        ))}
+      </div>
+      <div class={gridClass} data-lang-bg>
+        {list.map((item) => (
+          <LinkCard {...item.bg} />
+        ))}
+      </div>
+    </>
+  )
+}

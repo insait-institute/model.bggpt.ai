@@ -5,6 +5,7 @@ import { Icon } from 'astro-icon/components';
 import Image from '~/components/common/Image.astro';
 import PostTags from '~/components/blog/Tags.astro';
 import SocialShare from '~/components/common/SocialShare.astro';
+import appIcon from '~/assets/images/bggpt-icon.svg';
 
 import { getPermalink } from '~/utils/permalinks';
 import { getFormattedDate } from '~/utils/utils';
@@ -17,34 +18,45 @@ export interface Props {
 }
 
 const { post, url } = Astro.props;
+
+// Highlight the version number in "BgGPT 3.0: …" as a brand moment.
+const escapeHtml = (str: string) =>
+  str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const versionMatch = post.title.match(/^(.*?BgGPT\s+)(\d+(?:\.\d+)?)(.*)$/);
+const titleHtml = versionMatch
+  ? `${escapeHtml(versionMatch[1])}<span class="font-bold text-brand">${escapeHtml(versionMatch[2])}</span>${escapeHtml(versionMatch[3])}`
+  : escapeHtml(post.title);
 ---
 
-<section class="py-8 sm:py-16 lg:py-20 mx-auto">
+<section class="px-4 pb-16 pt-12 md:px-6">
   <article>
-    <header
-      class={post.image
-        ? 'intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade'
-        : 'intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade'}
-    >
-      <div class="flex justify-between flex-col sm:flex-row max-w-3xl mx-auto mt-0 mb-2 px-4 sm:px-6 sm:items-center">
-        <p>
-          <Icon name="tabler:clock" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-          <time datetime={String(post.publishDate)} class="inline-block">{getFormattedDate(post.publishDate)}</time>
+    <header>
+      <div class="mx-auto max-w-[720px]">
+        <a
+          href={getPermalink('/research#blog')}
+          class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink-2"
+        >
+          <Icon name="tabler:arrow-left" class="h-4 w-4" />
+          <span data-lang-en style="display:none">Back to Blog</span>
+          <span data-lang-bg>Обратно към Блог</span>
+        </a>
+
+        <div class="mt-7 flex flex-wrap items-center gap-1.5 text-[13px] tabular-nums text-muted">
+          <Icon name="tabler:clock" class="h-3.5 w-3.5" />
+          <time datetime={String(post.publishDate)}>{getFormattedDate(post.publishDate)}</time>
           {
             post.author && (
               <>
-                {' '}
-                · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-                <span class="inline-block">{post.author}</span>
+                <span>·</span>
+                <span>{post.author}</span>
               </>
             )
           }
           {
             post.category && (
               <>
-                {' '}
-                ·{' '}
-                <a class="hover:underline inline-block" href={getPermalink(post.category.slug, 'category')}>
+                <span>·</span>
+                <a class="hover:text-ink-2 hover:underline" href={getPermalink(post.category.slug, 'category')}>
                   {post.category.title}
                 </a>
               </>
@@ -53,59 +65,63 @@ const { post, url } = Astro.props;
           {
             post.readingTime && (
               <>
-                &nbsp;· <span>{post.readingTime}</span> min read
+                <span>·</span>
+                <span>{post.readingTime} min read</span>
               </>
             )
           }
-        </p>
-      </div>
+        </div>
 
-      <h1
-        class="px-4 sm:px-6 max-w-3xl mx-auto text-4xl md:text-5xl font-bold leading-tighter tracking-tighter font-heading"
-      >
-        {post.title}
-      </h1>
-      {
-        post.lang === 'bg' && (post.translatedWithBgGPT ?? true) && (
-          <div class="max-w-3xl mx-auto mt-4 px-4 sm:px-6">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium" style="background: linear-gradient(135deg, #FF5151 0%, #ff7b7b 100%); color: white;">
-              Изцяло преведено с <strong>BgGPT 3.0</strong>
+        <h1
+          class="mt-3.5 text-[32px] font-semibold leading-[1.18] tracking-[-0.025em] text-ink md:text-[40px]"
+          set:html={titleHtml}
+        />
+
+        {
+          post.lang === 'bg' && (post.translatedWithBgGPT ?? true) && (
+            <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-selected py-1.5 pl-1.5 pr-3 text-[13px] text-ink-2">
+              <img src={appIcon.src} alt="" class="h-5 w-5" />
+              <span>
+                Изцяло преведено с <b class="font-semibold text-ink">BgGPT 3.0</b>
+              </span>
             </div>
-          </div>
-        )
-      }
-      <div
-        class="max-w-3xl mx-auto mt-4 mb-8 px-4 sm:px-6 text-xl md:text-2xl text-muted dark:text-slate-400 text-left [overflow-wrap:anywhere] [&_a]:text-primary [&_a]:underline [&_a]:font-medium dark:[&_a]:text-blue-400"
-        set:html={micromark(post.excerpt || '')}
-      />
+          )
+        }
+
+        <div class="mt-6 text-lg leading-[1.55] text-ink-2 md:text-xl [overflow-wrap:anywhere] [&_a]:font-medium [&_a]:text-ink [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px] hover:[&_a]:decoration-ink" set:html={micromark(post.excerpt || '')} />
+      </div>
 
       {
         post.image ? (
-          <Image
-            src={post.image}
-            class="max-w-full lg:max-w-[900px] mx-auto mb-6 sm:rounded-md bg-transparent"
-            widths={[400, 900]}
-            sizes="(max-width: 900px) 400px, 900px"
-            alt={post?.excerpt || ''}
-            width={900}
-            loading="eager"
-            decoding="async"
-          />
+          <figure class="mx-auto mt-10 max-w-[960px] rounded-panel border border-line bg-white p-3 md:p-5">
+            <Image
+              src={post.image}
+              class="mx-auto h-auto w-full"
+              widths={[400, 900]}
+              sizes="(max-width: 900px) 400px, 900px"
+              alt={post?.excerpt || ''}
+              width={900}
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
         ) : (
-          <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <div class="border-t dark:border-slate-700" />
-          </div>
+          <div class="mx-auto mt-10 max-w-[720px] border-t border-line" />
         )
       }
     </header>
+
     <div
-      class="mx-auto px-6 sm:px-6 max-w-3xl prose prose-md lg:prose-xl dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-8 prose-headings:scroll-mt-[80px] prose-li:my-0"
+      class="prose-post prose mx-auto mt-10 max-w-[720px] text-[17px] leading-[1.75] prose-headings:scroll-mt-[80px] prose-li:my-1"
     >
       <slot />
     </div>
-    <div class="mx-auto px-6 sm:px-6 max-w-3xl mt-8 flex justify-between flex-col sm:flex-row">
-      <PostTags tags={post.tags} class="mr-5 rtl:mr-0 rtl:ml-5" />
-      <SocialShare url={url} text={post.title} class="mt-5 sm:mt-1 align-middle text-gray-500 dark:text-slate-600" />
+
+    <div
+      class="mx-auto mt-14 flex max-w-[720px] flex-col justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center"
+    >
+      <PostTags tags={post.tags} />
+      <SocialShare url={url} text={post.title} class="flex flex-none items-center gap-0.5" />
     </div>
   </article>
 </section>

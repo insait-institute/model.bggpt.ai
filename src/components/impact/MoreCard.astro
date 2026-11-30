@@ -1,0 +1,41 @@
+---
+import { Icon } from 'astro-icon/components';
+import { ctaHref, moreCta } from '~/data/impact';
+
+/** "And many more" banner closing a sector on /impact. Works with any number of cards above it. */
+export interface Props {
+  copy: {
+    en: { moreTitle: string; moreText: string };
+    bg: { moreTitle: string; moreText: string };
+  };
+}
+
+const { copy } = Astro.props;
+const langs = ['en', 'bg'] as const;
+const langAttrs = (lang: 'en' | 'bg') =>
+  lang === 'en' ? { 'data-lang-en': true, style: 'display:none' } : { 'data-lang-bg': true };
+---
+
+<div class="mt-4 rounded-panel border border-dashed border-line-strong bg-app px-5 py-5 md:px-6">
+  {
+    langs.map((lang) => (
+      <div class="flex flex-col gap-4 md:flex-row md:items-center" {...langAttrs(lang)}>
+        <div class="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-selected text-ink">
+          <Icon name="tabler:plus" class="h-5 w-5" />
+        </div>
+        <div class="flex-1">
+          <h3 class="text-[17px] font-semibold text-ink">{copy[lang].moreTitle}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-ink-2">{copy[lang].moreText}</p>
+        </div>
+        <a
+          href={ctaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn h-10 flex-none self-start text-sm md:self-auto"
+        >
+          {moreCta[lang]}
+        </a>
+      </div>
+    ))
+  }
+</div>

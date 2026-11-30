@@ -1,0 +1,77 @@
+---
+import Image from '~/components/common/Image.astro';
+import NewsLinks from '~/components/news/NewsLinks.astro';
+import type { Org } from '~/data/impact';
+import { news } from '~/data/news';
+
+export interface Props {
+  org: Org;
+  /** Wide = image left, text right (used when a section has a single organisation). */
+  wide?: boolean;
+}
+
+const { org, wide = false } = Astro.props;
+const langs = ['en', 'bg'] as const;
+const langAttrs = (lang: 'en' | 'bg') =>
+  lang === 'en' ? { 'data-lang-en': true, style: 'display:none' } : { 'data-lang-bg': true };
+
+// Use the org's own image, or fall back to the image of its newest news article.
+const article = news.find((n) => n.orgs?.includes(org.id));
+const images = {
+  en: org.image ?? article?.en.image,
+  bg: org.image ?? article?.bg.image,
+};
+---
+
+<article
+  id={org.id}
+  class:list={[
+    'flex scroll-mt-24 flex-col overflow-hidden rounded-panel border border-line bg-surface',
+    { 'md:grid md:grid-cols-2': wide },
+  ]}
+>
+  <div
+    class:list={[
+      'flex aspect-video items-center justify-center overflow-hidden border-b border-line bg-app',
+      { 'md:aspect-auto md:min-h-[260px] md:border-b-0 md:border-r': wide },
+    ]}
+  >
+    {
+      langs.map((lang) => {
+        const image = images[lang];
+        return image ? (
+          <Image
+            src={image}
+            class="h-full w-full object-cover object-top"
+            widths={[400, 800]}
+            width={800}
+            sizes="(max-width: 768px) 400px, 800px"
+            alt={org.name[lang]}
+            loading="lazy"
+            decoding="async"
+            {...langAttrs(lang)}
+          />
+        ) : (
+          <span
+            class="px-6 text-center text-[28px] font-semibold tracking-[-0.02em] text-muted/70"
+            {...langAttrs(lang)}
+          >
+            {org.short[lang]}
+          </span>
+        );
+      })
+    }
+  </div>
+
+  {
+    langs.map((lang) => (
+      <div class:list={['flex flex-1 flex-col gap-3 p-5', { 'md:p-8': wide }]} {...langAttrs(lang)}>
+        <h3 class="text-[19px] font-semibold leading-snug text-ink">{org.name[lang]}</h3>
+        {org.summary?.[lang]?.map((p) => (
+          <p class="text-sm leading-relaxed text-ink-2">{p}</p>
+        ))}
+        <NewsLinks org={org.id} lang={lang} />
+      </div>
+    ))
+  }
+</article>

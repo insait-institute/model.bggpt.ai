@@ -2,9 +2,9 @@
 import { APP_BLOG } from 'astrowind:config';
 
 import { getRelatedPosts } from '~/utils/blog';
-import BlogHighlightedPosts from '../widgets/BlogHighlightedPosts.astro';
 import type { Post } from '~/types';
-import { getBlogPermalink } from '~/utils/permalinks';
+import { getPermalink } from '~/utils/permalinks';
+import { getFormattedDate } from '~/utils/utils';
 
 export interface Props {
   post: Post;
@@ -16,16 +16,41 @@ const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
 ---
 
 {
-  APP_BLOG.isRelatedPostsEnabled ? (
-    <BlogHighlightedPosts
-      classes={{
-        container:
-          'pt-0 lg:pt-0 md:pt-0 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
-      }}
-      title='<span data-lang-en style="display:none">Related Posts</span><span data-lang-bg>Свързани публикации</span>'
-      linkText='<span data-lang-en style="display:none">View All Posts</span><span data-lang-bg>Всички публикации</span>'
-      linkUrl={getBlogPermalink()}
-      postIds={relatedPosts.map((post) => post.id)}
-    />
+  APP_BLOG.isRelatedPostsEnabled && relatedPosts.length > 0 ? (
+    <section class="mx-auto max-w-[720px] px-4 pb-24 md:box-content md:px-6">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="eyebrow">
+          <span data-lang-en style="display:none">
+            Related Posts
+          </span>
+          <span data-lang-bg>Свързани публикации</span>
+        </h2>
+        <a
+          class="text-[13px] text-muted transition-colors hover:text-ink-2 hover:underline"
+          href={getPermalink('/research#blog')}
+        >
+          <span data-lang-en style="display:none">
+            View All Posts
+          </span>
+          <span data-lang-bg>Всички публикации</span> →
+        </a>
+      </div>
+      <div class="mt-3 flex flex-col gap-3">
+        {relatedPosts.map((related) => (
+          <a
+            href={getPermalink(related.permalink, 'post')}
+            class="group block rounded-panel border border-line p-5 text-ink transition-colors hover:border-ink-2/40"
+          >
+            <span class="block text-[13px] tabular-nums text-muted">
+              {getFormattedDate(related.publishDate)}
+              {related.category && <> · {related.category.title}</>}
+            </span>
+            <span class="mt-1.5 block text-lg font-semibold leading-snug decoration-line-strong underline-offset-[3px] group-hover:underline">
+              {related.title}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
   ) : null
 }

@@ -1,22 +1,88 @@
-import defaultTheme from 'tailwindcss/defaultTheme';
 import plugin from 'tailwindcss/plugin';
 import typographyPlugin from '@tailwindcss/typography';
+
+// Design tokens live in src/assets/styles/tailwind.css as RGB triplets so they take alpha.
+const c = (v) => `rgb(var(--c-${v}) / <alpha-value>)`;
 
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,json,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
       colors: {
-        primary: 'var(--aw-color-primary)',
-        secondary: 'var(--aw-color-secondary)',
-        accent: 'var(--aw-color-accent)',
-        default: 'var(--aw-color-text-default)',
-        muted: 'var(--aw-color-text-muted)',
+        app: c('app'),
+        surface: c('surface'),
+        field: c('field'),
+        line: c('line'),
+        'line-strong': c('line-strong'),
+        selected: c('selected'),
+        ink: c('ink'),
+        'ink-2': c('ink-2'),
+        muted: c('muted'),
+        'on-ink': c('on-ink'),
+        brand: c('brand'),
+        accent: c('accent'),
+        'accent-btn': c('accent-btn'),
+        'accent-btn-hover': c('accent-btn-hover'),
       },
       fontFamily: {
-        sans: ['var(--aw-font-sans, ui-sans-serif)', ...defaultTheme.fontFamily.sans],
-        serif: ['var(--aw-font-serif, ui-serif)', ...defaultTheme.fontFamily.serif],
-        heading: ['var(--aw-font-heading, ui-sans-serif)', ...defaultTheme.fontFamily.sans],
+        sans: ['FiraGO', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      borderRadius: {
+        btn: '10px',
+        panel: '16px',
+      },
+      maxWidth: {
+        site: '1240px',
+      },
+
+      typography: {
+        DEFAULT: {
+          css: {
+            '--tw-prose-body': 'rgb(var(--c-ink))',
+            '--tw-prose-headings': 'rgb(var(--c-ink))',
+            '--tw-prose-lead': 'rgb(var(--c-ink-2))',
+            '--tw-prose-links': 'rgb(var(--c-ink))',
+            '--tw-prose-bold': 'rgb(var(--c-ink))',
+            '--tw-prose-counters': 'rgb(var(--c-muted))',
+            '--tw-prose-bullets': 'rgb(var(--c-muted))',
+            '--tw-prose-hr': 'rgb(var(--c-line))',
+            '--tw-prose-quotes': 'rgb(var(--c-ink-2))',
+            '--tw-prose-quote-borders': 'rgb(var(--c-line-strong))',
+            '--tw-prose-captions': 'rgb(var(--c-muted))',
+            '--tw-prose-kbd': 'rgb(var(--c-ink))',
+            '--tw-prose-code': 'rgb(var(--c-ink))',
+            '--tw-prose-pre-code': 'rgb(var(--c-ink))',
+            '--tw-prose-pre-bg': 'rgb(var(--c-app))',
+            '--tw-prose-th-borders': 'rgb(var(--c-line-strong))',
+            '--tw-prose-td-borders': 'rgb(var(--c-line))',
+            a: {
+              fontWeight: '400',
+              textDecorationLine: 'underline',
+              textDecorationColor: 'rgb(var(--c-line-strong))',
+              textUnderlineOffset: '3px',
+              '&:hover': { textDecorationColor: 'rgb(var(--c-ink))' },
+            },
+            'h1, h2, h3, h4': { fontWeight: '600', letterSpacing: '-0.01em' },
+            img: { borderRadius: '0.75rem', border: '1px solid rgb(var(--c-line))' },
+            'code::before': { content: 'none' },
+            'code::after': { content: 'none' },
+            ':not(pre) > code': {
+              fontWeight: '400',
+              fontSize: '0.8125rem',
+              padding: '1px 6px',
+              borderRadius: '0.25rem',
+              border: '1px solid rgb(var(--c-line))',
+              backgroundColor: 'rgb(var(--c-selected))',
+            },
+            pre: {
+              border: '1px solid rgb(var(--c-line))',
+              borderRadius: '0.75rem',
+              fontSize: '13px',
+              lineHeight: '1.7',
+            },
+          },
+        },
       },
 
       animation: {
