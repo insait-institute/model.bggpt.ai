@@ -31,7 +31,7 @@ const multiGrid = 'mt-8 grid gap-4 [grid-template-columns:repeat(auto-fill,minma
             {intro[lang].title}
           </h1>
           <div class="mt-6 h-0.5 w-10 rounded-full bg-accent" aria-hidden="true" />
-          <p class="mt-6 text-lg leading-relaxed text-ink-2">{intro[lang].text}</p>
+          {intro[lang].text.split(/\n\s*\n/).map((para, i) => <p class:list={['text-lg leading-relaxed text-ink-2', i ? 'mt-4' : 'mt-6']}>{para}</p>)}
         </div>
       ))
     }
