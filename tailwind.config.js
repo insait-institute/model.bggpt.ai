@@ -87,12 +87,18 @@ export default {
 
       animation: {
         fade: 'fadeInUp 1s both',
+        glow: 'glow 2.4s ease-in-out infinite',
       },
 
       keyframes: {
         fadeInUp: {
           '0%': { opacity: 0, transform: 'translateY(2rem)' },
           '100%': { opacity: 1, transform: 'translateY(0)' },
+        },
+        // Soft 1–2px halo that expands and collapses (the 4 next to the logo).
+        glow: {
+          '0%, 100%': { textShadow: '0 0 0 rgba(242, 92, 84, 0)' },
+          '50%': { textShadow: '0 0 2px rgba(242, 92, 84, 0.55), 0 0 6px rgba(242, 92, 84, 0.25)' },
         },
       },
     },

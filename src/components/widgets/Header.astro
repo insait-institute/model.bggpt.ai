@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Logo from '~/components/Logo.astro';
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import ToggleLanguage from '~/components/common/ToggleLanguage.astro';
@@ -55,7 +56,7 @@ const isActive = (href?: string) =>
               <li>
                 <a
                   class:list={[
-                    'flex h-12 items-center whitespace-nowrap rounded-lg px-3 text-lg transition-colors lg:h-9 lg:text-sm',
+                    'flex h-12 items-center whitespace-nowrap rounded-lg px-3 text-lg transition-colors lg:h-10 lg:text-base',
                     active
                       ? 'bg-surface font-medium text-ink shadow-sm ring-1 ring-line'
                       : 'text-ink-2 hover:bg-ink/5 hover:text-ink',
@@ -82,13 +83,14 @@ const isActive = (href?: string) =>
         {showToggleTheme && <ToggleTheme />}
       </div>
       {
-        actions.map(({ text, href, i18nKey }) => (
+        actions.map(({ text, href, target, icon, i18nKey }) => (
           <a
             href={href}
-            class="ml-2 inline-flex h-9 items-center whitespace-nowrap rounded-lg border border-line-strong bg-surface px-3.5 text-sm font-medium text-ink-2 transition-colors hover:bg-ink/5 hover:text-ink"
-            {...(i18nKey ? { 'data-i18n': i18nKey } : {})}
+            {...(target ? { target, rel: 'noopener noreferrer' } : {})}
+            class="ml-2 inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/30 bg-surface px-4 text-base font-medium text-ink transition-colors hover:border-ink/50 hover:bg-selected"
           >
-            {text}
+            {icon && <Icon name={icon} class="h-5 w-5 flex-none" />}
+            <span {...(i18nKey ? { 'data-i18n': i18nKey } : {})}>{text}</span>
           </a>
         ))
       }

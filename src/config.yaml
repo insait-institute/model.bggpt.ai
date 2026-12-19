@@ -39,7 +39,7 @@ apps:
         index: true
 
     list:
-      # The blog list now lives on /research (section #blog); /blog redirects there.
+      # The blog list is src/pages/blog.astro (not the paginated AstroWind list).
       isEnabled: false
       pathname: 'blog'
       robots:

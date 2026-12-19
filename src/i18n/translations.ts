@@ -2,12 +2,12 @@ export type Lang = 'en' | 'bg';
 
 export const nav = {
   en: {
-    links: ['Impact', 'In the News', 'About the Models', 'Documentation'],
-    cta: 'Contact Us',
+    links: ['Blog', 'In the News', 'About the Models', 'Documentation'],
+    cta: 'BgGPT Chat',
   },
   bg: {
-    links: ['Ефектът от BgGPT', 'В медиите', 'Повече за моделите', 'Документация'],
-    cta: 'Свържете се',
+    links: ['Блог', 'В медиите', 'Повече за моделите', 'Документация'],
+    cta: 'Чат с BgGPT',
   },
 };
 
@@ -24,7 +24,7 @@ export const footer = {
     aboutInsait: 'About INSAIT',
     contact: 'Contact',
     footNote:
-      '&copy; <a href="https://insait.ai">INSAIT</a> 2026. All rights reserved.<br />Synergy Tower, 111P Tsarigradsko Shose Blvd, 1784 Sofia, Bulgaria',
+      '&copy; <a href="https://insait.ai">INSAIT</a> 2026. All rights reserved.<br />Synergy Tower, 111P Tsarigradsko Shose Blvd, 1784 Sofia, Bulgaria<br />Contact: <a href="mailto:bggpt@insait.ai">bggpt@insait.ai</a>',
   },
   bg: {
     resources: 'Ресурси',
@@ -42,20 +42,85 @@ export const footer = {
   },
 };
 
-export const hero = {
+// Home page copy. New copy is DRAFT — please review (esp. the impact sentences and the three pillars).
+export const home = {
   en: {
     title: 'State-of-the-art AI for<br />Bulgarian Language',
-    subtitle:
-      '<strong>BgGPT</strong> — open multimodal AI models for Bulgarian. Fast, smart, and capable — built by INSAIT for Bulgarian citizens, institutions, and organizations. Read more about the BgGPT 4.0 models in our blog <a href="/research#blog" class="font-medium text-accent underline decoration-accent/40 underline-offset-[3px] hover:decoration-accent">here</a>.',
-    cta: 'Get API Access',
-    ctaSecondary: 'Download from HuggingFace',
+    announcement: {
+      text: 'The best agentic AI models for working in Bulgarian – free to download and integrate, and also available through an API.',
+      readMore: 'Read more',
+      api: 'Get <span class="text-accent">API</span> Access',
+      download: 'Download',
+    },
+    intro: {
+      lead: '<strong>BgGPT</strong> is a series of open AI models for the Bulgarian language. Built by <strong>INSAIT</strong> for Bulgarian citizens, businesses and institutions.',
+      impact:
+        'Government institutions, municipalities and companies already use BgGPT in their everyday work. It speeds up the AI transformation of Bulgaria’s public and business sector – with models that speak Bulgarian and stay under the control of those who use them.',
+    },
+    pillarsEyebrow: 'The advantages of BgGPT',
+    pillars: [
+      {
+        icon: 'tabler:box',
+        title: 'Compact',
+        text: 'Carefully optimized to run fast and efficiently – even on consumer hardware.',
+      },
+      {
+        icon: 'tabler:bulb',
+        title: 'Intelligent',
+        text: 'Trained on the Bulgarian context – language, literature, history and culture. Leading on every Bulgarian task: ahead of all open models in their class and even of open models up to 100× larger.',
+      },
+      {
+        icon: 'tabler:tool',
+        title: 'Capable',
+        text: 'We build BgGPT on strong base models and train them without losing their capabilities.',
+      },
+    ],
+    api: {
+      title: 'Accessible BgGPT API',
+      text: 'INSAIT gives citizens and organizations free access to the latest BgGPT 4 models for testing, pilot projects and light workloads. This way it supports the adoption of AI and helps industry start projects without an upfront investment in expensive hardware.',
+      request: 'Get <span class="text-accent">API</span> Access',
+      docs: 'API Documentation',
+      download: 'Download from HuggingFace',
+    },
   },
   bg: {
     title: 'Водещ изкуствен интелект за<br />български език',
-    subtitle:
-      '<strong>BgGPT</strong> — отворени мултимодални AI модели за български. Бързи, интелигентни и способни — създадени от INSAIT за българските граждани и институции. Повече за BgGPT 4.0 моделите прочетете в блога <a href="/research#blog" class="font-medium text-accent underline decoration-accent/40 underline-offset-[3px] hover:decoration-accent">тук</a>.',
-    cta: 'Заяви API достъп',
-    ctaSecondary: 'Изтегли от HuggingFace',
+    announcement: {
+      text: 'Най-добрите агентни AI модели за работа на български език – свободни за изтегляне и интеграция, както и през API.',
+      readMore: 'Прочети повече',
+      api: 'Заяви <span class="text-accent">API</span> достъп',
+      download: 'Изтегли',
+    },
+    intro: {
+      lead: '<strong>BgGPT</strong> е серия отворени AI модели за български език. Създадени от <strong>INSAIT</strong> за българските граждани, бизнес и институции.',
+      impact:
+        'Държавни институции, общини и компании вече използват BgGPT в ежедневната си работа. Моделите ускоряват AI трансформацията на публичния и бизнес сектора в България – с изкуствен интелект, който говори български и остава под контрола на организациите, които го използват.',
+    },
+    pillarsEyebrow: 'Предимствата на BgGPT',
+    pillars: [
+      {
+        icon: 'tabler:box',
+        title: 'Компактни',
+        text: 'Внимателно оптимизирани, за да работят бързо и ефективно – дори на потребителски хардуер.',
+      },
+      {
+        icon: 'tabler:bulb',
+        title: 'Интелигентни',
+        text: 'Обучени върху българския контекст – език, литература, история и култура. Водещи във всички задачи на български: изпреварват всички отворени модели в своя клас и дори отворени модели до 100 пъти по-големи.',
+      },
+      {
+        icon: 'tabler:tool',
+        title: 'Способни',
+        text: 'Изграждаме BgGPT върху силни базови модели и ги обучаваме, без да губят своите възможности.',
+      },
+    ],
+    api: {
+      title: 'Достъпен BgGPT API',
+      text: 'INSAIT предоставя на граждани и организации безплатен достъп до най-новите BgGPT 4 модели за тестове, пилотни проекти и работа при неголямо натоварване. Така подпомага навлизането на AI технологии и стартирането на проекти в индустрията без нужда от начална инвестиция в скъп хардуер.',
+      request: 'Заяви <span class="text-accent">API</span> достъп',
+      docs: 'Документация на API',
+      download: 'Изтегли от HuggingFace',
+    },
   },
 };
 
@@ -83,55 +148,5 @@ export const clientTranslations: Record<string, Record<string, string>> = {
   bg: {
     ...nav.bg.links.reduce((acc, text, i) => ({ ...acc, [`nav.${i}`]: text }), {}),
     'nav.cta': nav.bg.cta,
-  },
-};
-
-// Home: "model family" section. DRAFT copy — please review.
-export const modelFamily = {
-  en: {
-    eyebrow: 'The BgGPT model family',
-    title: 'Open models that run on your terms',
-    intro:
-      'BgGPT is a family of open language models built for Bulgarian. Every model can run entirely on your own infrastructure, and the new BgGPT 4 series adds stronger tool use and image understanding.',
-    features: [
-      {
-        icon: 'tabler:shield-lock',
-        title: 'Data sovereignty',
-        text: 'All BgGPT models have open weights and can be deployed locally, on your own servers or in a private cloud. Your data stays inside your organization, with no dependence on foreign providers.',
-      },
-      {
-        icon: 'tabler:tool',
-        title: 'Tool use',
-        text: 'BgGPT 4 calls functions and connects to external systems, making it a solid foundation for agents and for automating real-world workflows.',
-      },
-      {
-        icon: 'tabler:photo-scan',
-        title: 'Image understanding',
-        text: 'BgGPT 4 reads and analyzes images, documents and scans, so it can work with the visual material your organization already has.',
-      },
-    ],
-  },
-  bg: {
-    eyebrow: 'Семейството модели BgGPT',
-    title: 'Отворени модели, които работят при вас',
-    intro:
-      'BgGPT е семейство отворени езикови модели, създадени за български език. Всеки модел може да работи изцяло във вашата инфраструктура, а новата серия BgGPT 4 добавя по-силна работа с инструменти и изображения.',
-    features: [
-      {
-        icon: 'tabler:shield-lock',
-        title: 'Суверенитет на данните',
-        text: 'Всички модели BgGPT са с отворени тегла и могат да се разположат локално – на ваши сървъри или в частен облак. Данните остават във вашата организация, без зависимост от чужди доставчици.',
-      },
-      {
-        icon: 'tabler:tool',
-        title: 'Работа с инструменти',
-        text: 'BgGPT 4 извиква функции и се свързва с външни системи, което го прави здрава основа за агенти и автоматизация на реални процеси.',
-      },
-      {
-        icon: 'tabler:photo-scan',
-        title: 'Разбиране на изображения',
-        text: 'BgGPT 4 чете и анализира изображения, документи и сканирани материали, така че може да работи с визуалната информация, която вашата организация вече има.',
-      },
-    ],
   },
 };

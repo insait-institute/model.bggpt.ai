@@ -24,10 +24,6 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
 export default defineConfig({
   output: 'static',
 
-  redirects: {
-    '/blog': '/research#blog',
-  },
-
   integrations: [
     tailwind({
       applyBaseStyles: false,

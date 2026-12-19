@@ -2,19 +2,14 @@
 import Layout from '~/layouts/PageLayout.astro';
 import LinkCard from '~/components/ui/LinkCard.astro';
 import NewsGrid from '~/components/news/NewsGrid.astro';
-import BlogList from '~/components/blog/List.astro';
 
-import { fetchPosts } from '~/utils/blog';
 import { papers } from '~/data/papers';
 
 const metadata = {
   title: 'About the Models',
 };
 
-const posts = { en: await fetchPosts('en'), bg: await fetchPosts('bg') };
-
 const sections = [
-  { id: 'blog', en: 'Blog', bg: 'Блог' },
   { id: 'papers', en: 'Research Publications', bg: 'Научни публикации' },
   { id: 'articles', en: 'Articles & Features', bg: 'Статии и разработки' },
 ];
@@ -47,26 +42,11 @@ const sectionClass = 'mt-[72px] border-t border-line pt-10';
       }
     </nav>
 
-    <!-- Blog -->
+    <!-- Scientific papers -->
     <div class="mt-10">
-      <h2 id="blog" class={h2Class}>
+      <h2 id="papers" class={h2Class}>
         <span data-lang-en style="display:none">{sections[0].en}</span>
         <span data-lang-bg>{sections[0].bg}</span>
-      </h2>
-      {
-        langs.map((lang) => (
-          <div class="mt-6" {...langAttrs(lang)}>
-            <BlogList posts={posts[lang]} />
-          </div>
-        ))
-      }
-    </div>
-
-    <!-- Scientific papers -->
-    <div class={sectionClass}>
-      <h2 id="papers" class={h2Class}>
-        <span data-lang-en style="display:none">{sections[1].en}</span>
-        <span data-lang-bg>{sections[1].bg}</span>
       </h2>
       {
         langs.map((lang) => (
@@ -82,8 +62,8 @@ const sectionClass = 'mt-[72px] border-t border-line pt-10';
     <!-- Technical articles -->
     <div class={sectionClass}>
       <h2 id="articles" class={h2Class}>
-        <span data-lang-en style="display:none">{sections[2].en}</span>
-        <span data-lang-bg>{sections[2].bg}</span>
+        <span data-lang-en style="display:none">{sections[1].en}</span>
+        <span data-lang-bg>{sections[1].bg}</span>
       </h2>
       <NewsGrid technical class="mt-6" />
     </div>
