@@ -33,7 +33,7 @@ export const apiModels: ApiModel[] = [
   {
     id: 'bggpt_4_gemma',
     base: { en: 'Based on Gemma', bg: 'Базиран на Gemma' },
-    maxModelLen: 65536, // TODO: placeholder — confirm
+    maxModelLen: 131072, // 128k tokens
     watermark: {
       // TODO: placeholder values copied from bggpt-gemma-3-27b — confirm per model.
       everyday: { temperature: 0.3 },
@@ -44,7 +44,7 @@ export const apiModels: ApiModel[] = [
   {
     id: 'bggpt_4_qwen',
     base: { en: 'Based on Qwen', bg: 'Базиран на Qwen' },
-    maxModelLen: 65536, // TODO: placeholder — confirm
+    maxModelLen: 131072, // 128k tokens
     watermark: {
       // TODO: placeholder values copied from bggpt-gemma-3-27b — confirm per model.
       everyday: { temperature: 0.3 },
