@@ -2,13 +2,15 @@
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import CodeBlock from '~/components/docs/CodeBlock.astro';
+import WatermarkSettings from '~/components/docs/WatermarkSettings.astro';
+import { apiModels, DEFAULT_MODEL } from '~/data/models';
 
 const metadata = {
   title: 'API Documentation',
 };
 
 const apiServer = 'https://api.bggpt.ai';
-const apiModel = 'bggpt-gemma-3-27b-fp8';
+const apiModel = DEFAULT_MODEL.id;
 
 const copy = {
   en: { copyLabel: 'Copy', copiedLabel: 'Copied!' },
@@ -18,20 +20,20 @@ const copy = {
 const toc = {
   en: [
     ['getting-started', 'Getting Started'],
+    ['models', 'Models'],
     ['chat-completions', 'Chat'],
     ['streaming', 'Streaming'],
     ['tool-calling', 'Tool Calling'],
     ['vision', 'Vision'],
-    ['model-info', 'Model Info'],
     ['watermark', 'Watermark'],
   ],
   bg: [
     ['getting-started-bg', 'Начало'],
+    ['models-bg', 'Модели'],
     ['chat-completions-bg', 'Чат'],
     ['streaming-bg', 'Стрийминг'],
     ['tool-calling-bg', 'Функции'],
     ['vision-bg', 'Изображения'],
-    ['model-info-bg', 'Модел'],
     ['watermark-bg', 'Воден знак'],
   ],
 };
@@ -39,19 +41,54 @@ const toc = {
 const kv = {
   en: [
     ['Endpoint', `${apiServer}/v1`],
-    ['Model', apiModel],
     ['Auth', 'Authorization: Bearer YOUR_API_KEY'],
-    ['Context', 'Up to 65,536 tokens'],
-    ['Quantization', 'FP8 dynamic (same quality, 2x faster)'],
   ],
   bg: [
     ['Адрес', `${apiServer}/v1`],
-    ['Модел', apiModel],
     ['Автентикация', 'Authorization: Bearer YOUR_API_KEY'],
-    ['Контекст', 'До 65 536 токена'],
-    ['Квантизация', 'FP8 dynamic'],
   ],
 };
+
+const listModels = [
+  {
+    label: 'Python',
+    lang: 'python' as const,
+    code: `models = client.models.list()
+for model in models.data:
+    print(model.id)`,
+  },
+  {
+    label: 'curl',
+    lang: 'bash' as const,
+    code: `curl ${apiServer}/v1/models \\
+  -H "Authorization: Bearer YOUR_API_KEY"`,
+  },
+];
+
+// Fields as returned by the live API. "created" is a sample timestamp.
+const listModelsResponse = [
+  {
+    label: 'JSON',
+    lang: 'json' as const,
+    code: JSON.stringify(
+      {
+        object: 'list',
+        data: apiModels.map((m) => ({
+          id: m.id,
+          object: 'model',
+          created: 1797607708,
+          owned_by: 'insait',
+          root: null,
+          parent: null,
+          max_model_len: m.maxModelLen,
+          permission: [],
+        })),
+      },
+      null,
+      2
+    ),
+  },
+];
 
 const install = [{ label: 'Shell', lang: 'bash' as const, code: 'pip install openai' }];
 
@@ -220,7 +257,7 @@ const watermarkDetect = [
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer YOUR_DETECTION_KEY" \\
   -d '{
-    "model": "bggpt-gemma-3-27b",
+    "model": "${apiModel}",
     "text": "текстът за проверка"
   }'`,
   },
@@ -274,7 +311,7 @@ const proseClasses =
                     >
                       access request form
                     </a>{' '}
-                    and your key will be provisioned automatically.
+                    and you will receive a key.
                   </span>
                 </div>
               </>
@@ -292,7 +329,7 @@ const proseClasses =
                     >
                       формуляра за заявка
                     </a>{' '}
-                    и ключът Ви ще бъде предоставен автоматично.
+                    и ще Ви бъде предоставен ключ.
                   </span>
                 </div>
               </>
@@ -316,6 +353,9 @@ const proseClasses =
                   The BgGPT API is fully compatible with the <strong>OpenAI SDK</strong>. Any library or tool that
                   supports the OpenAI Chat Completions API works with BgGPT.
                 </p>
+                <p>
+                  The new BgGPT 4 models are already available through the API &mdash; see <a href="#models">Models</a>.
+                </p>
                 <div class="not-prose mt-6 overflow-hidden rounded-xl border border-line">
                   {kv.en.map(([k, v]) => (
                     <div class="grid min-h-12 grid-cols-[120px_1fr] items-center gap-3 border-b border-line px-4 py-2.5 text-sm last:border-b-0 sm:grid-cols-[160px_1fr]">
@@ -326,6 +366,25 @@ const proseClasses =
                 </div>
                 <p>Install the OpenAI Python SDK:</p>
                 <CodeBlock tabs={install} {...copy.en} />
+
+                <h2 id="models">Models</h2>
+                <p>The API currently serves these models. Pass the model's id as <code>model</code> in each request.</p>
+                <div class="not-prose mt-5 overflow-hidden rounded-xl border border-line">
+                  {apiModels.map((m) => (
+                    <div class="grid min-h-12 grid-cols-[160px_1fr] items-center gap-3 border-b border-line px-4 py-2.5 text-sm last:border-b-0 sm:grid-cols-[200px_1fr]">
+                      <code class="font-mono text-[13px] text-ink">{m.id}</code>
+                      <span class="text-ink-2">{m.base.en}</span>
+                    </div>
+                  ))}
+                </div>
+                <h3>Listing models</h3>
+                <p>
+                  <code>GET /v1/models</code> returns the models available right now, in the same format as the OpenAI
+                  Models API:
+                </p>
+                <CodeBlock tabs={listModels} {...copy.en} />
+                <p>Response:</p>
+                <CodeBlock tabs={listModelsResponse} {...copy.en} />
 
                 <h2 id="chat-completions">Chat Completions</h2>
                 <CodeBlock tabs={chatTabs('You are a helpful assistant.')} {...copy.en} />
@@ -375,42 +434,17 @@ const proseClasses =
                 </ul>
 
                 <h2 id="vision">Vision</h2>
-                <p>BgGPT 3.0 is multimodal and can understand images. Send images as base64 data URLs.</p>
+                <p>BgGPT can understand images. Send images as base64 data URLs.</p>
                 <h3>Base64 image</h3>
                 <CodeBlock tabs={vision('Describe this image.')} {...copy.en} />
 
-                <h2 id="model-info">Model Information</h2>
-                <ul>
-                  <li>
-                    <a href="https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT">BgGPT-Gemma-3-27B-IT</a>{' '}
-                    (based on <a href="https://huggingface.co/google/gemma-3-27b-it">gemma-3-27b-it</a>)
-                  </li>
-                  <li>
-                    FP8 dynamic quantization &mdash; uses about half the memory for weights compared to BF16, with
-                    minimal quality loss
-                  </li>
-                  <li>65,536 tokens context window (the base model supports up to 131,072)</li>
-                  <li>
-                    <strong>Capabilities:</strong>
-                    <ul class="list-['◦']">
-                      <li>Text generation</li>
-                      <li>Instruction following</li>
-                      <li>Tool calling</li>
-                      <li>Vision (image understanding)</li>
-                      <li>Multi-turn conversations</li>
-                    </ul>
-                  </li>
-                  <li>
-                    <strong>Read more about the model on the</strong>{' '}
-                    <a href="/blog/bggpt-3-release-en">BgGPT 3.0 blog</a>
-                  </li>
-                </ul>
-
                 <h2 id="watermark">Watermark</h2>
                 <p>In accordance with the Terms of Service, texts generated or processed through the BgGPT API, on bggpt.ai and in the BgGPT mobile app carry an invisible, machine-readable mark (a “watermark”), which allows later verification of whether a given text was generated or processed with BgGPT. This makes it easier to integrate BgGPT into third-party products and services, as it helps their providers meet the applicable requirements for marking generated or processed content under the EU Artificial Intelligence Act (AI Act).</p>
-                <p>As a balance between response quality and watermark reliability, we recommend <code>temperature=0.3</code> for everyday tasks and <code>temperature=0.5</code> with <code>min_p=0.05</code> for creative writing. With other values it cannot be guaranteed that the watermark remains as effective and reliable: at a lower <code>temperature</code> (including 0), or when word choice is restricted further, e.g. by a lower <code>top_p</code>, <code>top_k</code> or a higher <code>min_p</code>, the watermark becomes weaker or disappears. Very short texts might be too short for reliable watermark detection. Given the current state of the technology, a “very short text” currently means a text shorter than 200 tokens.</p>
+                <p>As a balance between response quality and watermark reliability, we recommend the following values for each model:</p>
+                <WatermarkSettings lang="en" />
+                <p>With other values it cannot be guaranteed that the watermark remains as effective and reliable: at a lower <code>temperature</code> (including 0), or when word choice is restricted further, e.g. by a lower <code>top_p</code>, <code>top_k</code> or a higher <code>min_p</code>, the watermark becomes weaker or disappears. Very short texts might be too short for reliable watermark detection. Given the current state of the technology, a “very short text” currently means a text shorter than 200 tokens.</p>
 
-                <p>The watermark is applied to answers of <code>bggpt-gemma-3-27b</code> generated since 2 December 2026 through the BgGPT API, on bggpt.ai and in the BgGPT mobile app. The watermark may not be reliably detected in very short texts or in texts that leave little choice of words (e.g. program code or highly factual text). A text that has been translated, edited, paraphrased or substantially changed after it was generated may also lose its watermark.</p>
+                <p>The watermark is applied to answers of the models in the table above, generated since the date given for each, through the BgGPT API, on bggpt.ai and in the BgGPT mobile app. The watermark may not be reliably detected in very short texts or in texts that leave little choice of words (e.g. program code or highly factual text). A text that has been translated, edited, paraphrased or substantially changed after it was generated may also lose its watermark.</p>
 
                 <h3>Checking a text</h3>
                 <p>To check whether a text carries the BgGPT watermark, send it to <code>/v1/watermark/detect</code> or paste it at <a href="https://bggpt.ai/watermark-detector">bggpt.ai/watermark-detector</a>. This requires a detection key, which you can request at <a href="https://bggpt.ai/contact?subject=detector">bggpt.ai/contact?subject=detector</a> and which is valid for 6 months.</p>
@@ -438,9 +472,9 @@ const proseClasses =
                     <a href="https://bggpt.ai/contact?upgrade=true">API access request form</a>.
                   </li>
                   <li>
-                    To run the model locally, see the{' '}
-                    <a href="https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT#vllm-with-fp8-dynamic-quantization">
-                      HuggingFace instructions
+                    To run the models locally, see the instructions on their{' '}
+                    <a href="https://huggingface.co/INSAIT-Institute">
+                      HuggingFace pages
                     </a>
                     .
                   </li>
@@ -453,6 +487,9 @@ const proseClasses =
                   BgGPT API е напълно съвместим с <strong>OpenAI SDK</strong>. Всяка библиотека или инструмент,
                   поддържащ OpenAI Chat Completions API, работи с BgGPT.
                 </p>
+                <p>
+                  Новите модели BgGPT 4 вече са достъпни през API &mdash; вижте <a href="#models-bg">Модели</a>.
+                </p>
                 <div class="not-prose mt-6 overflow-hidden rounded-xl border border-line">
                   {kv.bg.map(([k, v]) => (
                     <div class="grid min-h-12 grid-cols-[120px_1fr] items-center gap-3 border-b border-line px-4 py-2.5 text-sm last:border-b-0 sm:grid-cols-[160px_1fr]">
@@ -463,6 +500,24 @@ const proseClasses =
                 </div>
                 <p>Инсталирайте OpenAI Python SDK:</p>
                 <CodeBlock tabs={install} {...copy.bg} />
+
+                <h2 id="models-bg">Модели</h2>
+                <p>В момента API-то предоставя следните модели. Подайте идентификатора на модела като <code>model</code> във всяка заявка.</p>
+                <div class="not-prose mt-5 overflow-hidden rounded-xl border border-line">
+                  {apiModels.map((m) => (
+                    <div class="grid min-h-12 grid-cols-[160px_1fr] items-center gap-3 border-b border-line px-4 py-2.5 text-sm last:border-b-0 sm:grid-cols-[200px_1fr]">
+                      <code class="font-mono text-[13px] text-ink">{m.id}</code>
+                      <span class="text-ink-2">{m.base.bg}</span>
+                    </div>
+                  ))}
+                </div>
+                <h3>Списък с модели</h3>
+                <p>
+                  <code>GET /v1/models</code> връща наличните в момента модели във формата на OpenAI Models API:
+                </p>
+                <CodeBlock tabs={listModels} {...copy.bg} />
+                <p>Отговор:</p>
+                <CodeBlock tabs={listModelsResponse} {...copy.bg} />
 
                 <h2 id="chat-completions-bg">Чат</h2>
                 <CodeBlock tabs={chatTabs('Ти си полезен асистент.')} {...copy.bg} />
@@ -512,42 +567,17 @@ const proseClasses =
                 </ul>
 
                 <h2 id="vision-bg">Изображения</h2>
-                <p>BgGPT 3.0 е мултимодален и може да приема изображения. Изпратете ги в base64 формат.</p>
+                <p>BgGPT може да разбира изображения. Изпратете ги в base64 формат.</p>
                 <h3>Base64 изображение</h3>
                 <CodeBlock tabs={vision('Опиши това изображение.')} {...copy.bg} />
 
-                <h2 id="model-info-bg">Информация за модела</h2>
-                <ul>
-                  <li>
-                    <a href="https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT">BgGPT-Gemma-3-27B-IT</a>{' '}
-                    (базиран на <a href="https://huggingface.co/google/gemma-3-27b-it">gemma-3-27b-it</a>)
-                  </li>
-                  <li>
-                    FP8 dynamic квантизация &mdash; използва около половината от паметта за тежестите спрямо BF16, с
-                    минимална загуба на качество
-                  </li>
-                  <li>65 536 токена контекстов прозорец (базовият модел поддържа до 131 072)</li>
-                  <li>
-                    <strong>Възможности:</strong>
-                    <ul class="list-['◦']">
-                      <li>Генериране на текст</li>
-                      <li>Следване на инструкции</li>
-                      <li>Извикване на функции</li>
-                      <li>Разбиране на изображения</li>
-                      <li>Разговори с множество ходове</li>
-                    </ul>
-                  </li>
-                  <li>
-                    <strong>Прочетете повече за модела на </strong>{' '}
-                    <a href="/blog/bggpt-3-release-bg">Блог за BgGPT 3.0</a>
-                  </li>
-                </ul>
-
                 <h2 id="watermark-bg">Воден знак</h2>
                 <p>Съгласно Общите условия, текстовете, генерирани или обработвани чрез BgGPT API, bggpt.ai и мобилното приложение на BgGPT, са маркирани с невидима машинночетима маркировка („воден знак“), която позволява последваща проверка дали даден текст е генериран или обработен с BgGPT. Тази функционалност улеснява интегрирането на BgGPT в продукти и услуги на трети страни, като подпомага доставчиците им при изпълнението на приложимите изисквания за маркиране на генерираното или обработено съдържание съгласно европейския Акт за изкуствения интелект (EU AI Act).</p>
-                <p>За баланс между качеството на отговорите и надеждността на водния знак препоръчваме <code>temperature=0.3</code> за обичайни задачи и <code>temperature=0.5</code> с <code>min_p=0.05</code> за творчески текстове. При използване на други стойности не може да се гарантира, че се запазва нивото на ефективност и надеждност на водния знак: при по-ниска <code>temperature</code> (включително 0) или при по-силно ограничаване на избора на думи, например чрез по-ниски стойности на <code>top_p</code> и <code>top_k</code> или по-високи стойности на <code>min_p</code>, той отслабва или липсва. Много кратките текстове може да са твърде кратки за ефективно засичане на воден знак. С оглед развитието на технологиите понастоящем „много кратък текст“ означава текст с дължина под 200 токена.</p>
+                <p>За баланс между качеството на отговорите и надеждността на водния знак препоръчваме следните стойности за всеки модел:</p>
+                <WatermarkSettings lang="bg" />
+                <p>При използване на други стойности не може да се гарантира, че се запазва нивото на ефективност и надеждност на водния знак: при по-ниска <code>temperature</code> (включително 0) или при по-силно ограничаване на избора на думи, например чрез по-ниски стойности на <code>top_p</code> и <code>top_k</code> или по-високи стойности на <code>min_p</code>, той отслабва или липсва. Много кратките текстове може да са твърде кратки за ефективно засичане на воден знак. С оглед развитието на технологиите понастоящем „много кратък текст“ означава текст с дължина под 200 токена.</p>
 
-                <p>Водният знак се прилага към отговорите на <code>bggpt-gemma-3-27b</code> в BgGPT API, в bggpt.ai и в мобилното приложение на BgGPT, генерирани от 2 декември 2026 г. нататък. Маркировката може да не бъде надеждно открита при много кратък текст или текст с ограничени възможности за избор на думи (напр. програмен код или силно фактологичен текст). Текст, който е преведен, редактиран, перифразиран или съществено променен след генерирането му, също може да изгуби водния си знак.</p>
+                <p>Водният знак се прилага към отговорите на моделите от таблицата по-горе в BgGPT API, в bggpt.ai и в мобилното приложение на BgGPT, генерирани от посочената за всеки модел дата нататък. Маркировката може да не бъде надеждно открита при много кратък текст или текст с ограничени възможности за избор на думи (напр. програмен код или силно фактологичен текст). Текст, който е преведен, редактиран, перифразиран или съществено променен след генерирането му, също може да изгуби водния си знак.</p>
 
                 <h3>Проверка на текст</h3>
                 <p>За да проверите дали в даден текст има воден знак на BgGPT, изпратете го към <code>/v1/watermark/detect</code> или го поставете на <a href="https://bggpt.ai/watermark-detector">bggpt.ai/watermark-detector</a>. За това е необходим ключ за детекция, който можете да заявите на <a href="https://bggpt.ai/contact?subject=detector">bggpt.ai/contact?subject=detector</a> и който е валиден за период от 6 месеца.</p>
@@ -572,12 +602,12 @@ const proseClasses =
                   </li>
                   <li>
                     Нямате API ключ? Попълнете <a href="https://bggpt.ai/contact?upgrade=true">формуляра за заявка</a> и
-                    ключът Ви ще бъде предоставен автоматично.
+                    ще Ви бъде предоставен ключ.
                   </li>
                   <li>
-                    За локално стартиране на модела вижте{' '}
-                    <a href="https://huggingface.co/INSAIT-Institute/BgGPT-Gemma-3-27B-IT#vllm-with-fp8-dynamic-quantization">
-                      инструкциите в HuggingFace
+                    За локално стартиране на моделите вижте инструкциите на{' '}
+                    <a href="https://huggingface.co/INSAIT-Institute">
+                      страниците им в HuggingFace
                     </a>
                     .
                   </li>

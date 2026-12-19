@@ -1,0 +1,68 @@
+---
+/**
+ * The model-specific part of the Watermark section in /docs: recommended sampling values per model
+ * and since when each model's answers carry the watermark. Edit the values in src/data/models.ts;
+ * the general (legally reviewed) watermark text stays in src/pages/docs.astro.
+ */
+import { apiModels, formatPreset } from '~/data/models';
+
+export interface Props {
+  lang: 'en' | 'bg';
+}
+
+const { lang } = Astro.props;
+
+const t = {
+  en: {
+    caption: 'Recommended values for the watermark, per model',
+    model: 'Model',
+    everyday: 'Everyday tasks',
+    creative: 'Creative writing',
+    since: 'Watermarked since',
+    notYet: 'Coming soon',
+  },
+  bg: {
+    caption: 'Препоръчителни стойности за водния знак според модела',
+    model: 'Модел',
+    everyday: 'Обичайни задачи',
+    creative: 'Творчески текстове',
+    since: 'Воден знак от',
+    notYet: 'Предстои',
+  },
+}[lang];
+
+const cell = 'px-3 py-2 align-top';
+const code = 'font-mono text-[12px] text-ink-2';
+---
+
+<div class="not-prose my-4 overflow-x-auto">
+  <table class="w-full min-w-[540px] text-left text-[13px] text-ink-2">
+    <caption class="caption-top pb-2 text-left text-[13px] font-medium text-muted">{t.caption}</caption>
+    <thead class="text-muted">
+      <tr class="border-b border-line">
+        <th class={`${cell} pl-0 font-normal`}>{t.model}</th>
+        <th class={`${cell} font-normal`}>{t.everyday}</th>
+        <th class={`${cell} font-normal`}>{t.creative}</th>
+        <th class={`${cell} pr-0 font-normal`}>{t.since}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        apiModels.map((m) => (
+          <tr class="border-b border-line last:border-b-0">
+            <td class={`${cell} pl-0`}>
+              <code class={code}>{m.id}</code>
+            </td>
+            <td class={cell}>
+              <code class={code}>{formatPreset(m.watermark.everyday)}</code>
+            </td>
+            <td class={cell}>
+              <code class={code}>{formatPreset(m.watermark.creative)}</code>
+            </td>
+            <td class={`${cell} pr-0`}>{m.watermark.since ? m.watermark.since[lang] : t.notYet}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
