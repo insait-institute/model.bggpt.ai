@@ -21,6 +21,8 @@ export interface ApiModel {
   id: string;
   /** For a -long variant: the id of the model it extends; it shares that model's recommendations. */
   longOf?: string;
+  /** True if the model takes no image input through the API; noted in the model list. */
+  noImageInput?: boolean;
   /** Context length, as `max_model_len` in /v1/models. */
   maxModelLen: number;
   /** A sentence on what the model is good at, shown in the model list. */
@@ -60,6 +62,7 @@ const baseModels: ApiModel[] = [
   },
   {
     id: 'BgGPT-4-G4-31B',
+    noImageInput: true,
     maxModelLen: 32768, // 32k tokens; BgGPT-4-G4-31B-long takes 128k
     summary: {
       en: 'A strong agentic model adapted to the Bulgarian context, very good at information analysis and working with external tools. Very well suited to writing and editing Bulgarian text.',
