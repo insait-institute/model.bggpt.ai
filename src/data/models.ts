@@ -99,15 +99,18 @@ const longVariant = (m: ApiModel): ApiModel => ({
   longOf: m.id,
   maxModelLen: 131072, // 128k tokens
   summary: {
-    en: `The same model as ${m.id}, for long inputs: it takes up to 128k tokens of context, where ${m.id} takes 32k.`,
-    bg: `Същият модел като ${m.id}, за дълги входни текстове: приема контекст до 128k токена, а ${m.id} – до 32k.`,
+    en: `${m.id} with up to 128k tokens of context.`,
+    bg: `${m.id} с контекст до 128k токена.`,
   },
 });
 
-/** Every model, each BgGPT 4 model followed by its -long variant. */
-export const apiModels: ApiModel[] = baseModels.flatMap((m) =>
-  m.id.startsWith('BgGPT-4-') ? [m, longVariant(m)] : [m]
-);
+/** Every model: the BgGPT 4 models, then their -long variants, then BgGPT 3. */
+const bggpt4 = baseModels.filter((m) => m.id.startsWith('BgGPT-4-'));
+export const apiModels: ApiModel[] = [
+  ...bggpt4,
+  ...bggpt4.map(longVariant),
+  ...baseModels.filter((m) => !bggpt4.includes(m)),
+];
 
 // TODO: the BgGPT 4 blog post, once it is published.
 export const MODELS_POST_HREF = '/blog';

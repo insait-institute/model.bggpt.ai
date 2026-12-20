@@ -28,16 +28,18 @@ const t = {
         </div>
         <div>
           <p class="leading-relaxed text-ink-2">{m.summary[lang]}</p>
-          <p class="mt-1.5 text-[13px] leading-relaxed text-muted">
-            {t.recommended}{' '}
-            {m.recommended.map((r, i) => (
-              <>
-                {i > 0 && t.and}
-                <code class="font-mono text-ink-2">temperature={r.temperature.toFixed(1)}</code>
-                {` ${t.for} ${r.use[lang]}${i === m.recommended.length - 1 ? t.end : ''}`}
-              </>
-            ))}
-          </p>
+          {!m.longOf && (
+            <p class="mt-1.5 text-[13px] leading-relaxed text-muted">
+              {t.recommended}{' '}
+              {m.recommended.map((r, i) => (
+                <>
+                  {i > 0 && t.and}
+                  <code class="font-mono text-ink-2">temperature={r.temperature.toFixed(1)}</code>
+                  {` ${t.for} ${r.use[lang]}${i === m.recommended.length - 1 ? t.end : ''}`}
+                </>
+              ))}
+            </p>
+          )}
         </div>
       </div>
     ))
