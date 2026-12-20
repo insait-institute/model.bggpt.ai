@@ -68,7 +68,7 @@ export const apiModels: ApiModel[] = [
     watermark: {
       everyday: { temperature: 0.3 },
       creative: { temperature: 0.5, min_p: 0.05 },
-      reasoning: null,
+      reasoning: { temperature: 0.3 },
       since: { en: '2 December 2026', bg: '2 декември 2026 г.' },
     },
   },
