@@ -23,6 +23,10 @@ export interface ApiModel {
   base: L;
   /** Context length, as `max_model_len` in /v1/models. */
   maxModelLen: number;
+  /** A sentence on what the model is good at, shown in the model list. */
+  summary: L;
+  /** Recommended temperatures for answer quality — separate from the watermark values below. */
+  recommended: { temperature: number; use: L }[];
   /** Watermark: recommended sampling values per prompt type and since when answers are watermarked. */
   watermark: {
     everyday: SamplingPreset;
@@ -39,6 +43,14 @@ export const apiModels: ApiModel[] = [
     id: 'BgGPT-4-Q3.8-27B',
     base: { en: 'BgGPT 4, based on Qwen 3.8 27B', bg: 'BgGPT 4, базиран на Qwen 3.8 27B' },
     maxModelLen: 131072, // 128k tokens
+    summary: {
+      en: 'A strong agentic model, good at tasks that need knowledge and reasoning, and at writing Bulgarian text.',
+      bg: 'Силен агентен модел, добър в задачи, изискващи знания, разсъждения, както и за създаване на текстове на български език.',
+    },
+    recommended: [
+      { temperature: 0.6, use: { en: 'everyday and creative tasks', bg: 'обичайни и творчески задачи' } },
+      { temperature: 0.2, use: { en: 'maximum language quality', bg: 'максимално езиково качество' } },
+    ],
     watermark: {
       // From the temperature × thinking study of Qwen3.8-27B-bg-GRPO-langfix.
       everyday: { temperature: 0.8, thinking: 'off' },
@@ -51,6 +63,11 @@ export const apiModels: ApiModel[] = [
     id: 'BgGPT-4-G4-31B',
     base: { en: 'BgGPT 4, based on Gemma 4 31B', bg: 'BgGPT 4, базиран на Gemma 4 31B' },
     maxModelLen: 131072, // 128k tokens
+    summary: {
+      en: 'Also a strong agentic model, close to BgGPT-4-Q3.8-27B, and good at writing Bulgarian text.',
+      bg: 'Също силен агентен модел, близък до качествата на BgGPT-4-Q3.8-27B, добър за създаване на текстове на български език.',
+    },
+    recommended: [{ temperature: 0.6, use: { en: 'all tasks', bg: 'всички задачи' } }],
     watermark: {
       // From the temperature × thinking study of gemma-4-31B-it-bg-GRPO-langfix-v2.
       everyday: { temperature: 0.6, thinking: 'off' },
@@ -63,6 +80,12 @@ export const apiModels: ApiModel[] = [
     id: 'bggpt-gemma-3-27b-fp8',
     base: { en: 'BgGPT 3.0, based on Gemma 3 27B', bg: 'BgGPT 3.0, базиран на Gemma 3 27B' },
     maxModelLen: 65536,
+    summary: {
+      en: 'The previous generation, still available.',
+      bg: 'Предишното поколение, все още достъпно.',
+    },
+    // 0.2 is the value from the BgGPT 3 model card on HuggingFace and the first version of these docs.
+    recommended: [{ temperature: 0.2, use: { en: 'all tasks', bg: 'всички задачи' } }],
     watermark: {
       everyday: { temperature: 0.3 },
       creative: { temperature: 0.5, min_p: 0.05 },

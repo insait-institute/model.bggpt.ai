@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import CodeBlock from '~/components/docs/CodeBlock.astro';
+import ModelList from '~/components/docs/ModelList.astro';
 import WatermarkSettings from '~/components/docs/WatermarkSettings.astro';
 import { apiModels, DEFAULT_MODEL } from '~/data/models';
 
@@ -371,14 +372,11 @@ const proseClasses =
 
                 <h2 id="models">Models</h2>
                 <p>The API currently serves these models. Pass the model's id as <code>model</code> in each request.</p>
-                <div class="not-prose mt-5 overflow-hidden rounded-xl border border-line">
-                  {apiModels.map((m) => (
-                    <div class="grid min-h-12 grid-cols-[160px_1fr] items-center gap-3 border-b border-line px-4 py-2.5 text-sm last:border-b-0 sm:grid-cols-[200px_1fr]">
-                      <code class="font-mono text-[13px] text-ink">{m.id}</code>
-                      <span class="text-ink-2">{m.base.en}</span>
-                    </div>
-                  ))}
-                </div>
+                <ModelList lang="en" />
+                <p>
+                  These temperatures give the best answers. If you rely on the watermark, use the values under
+                  <a href="#watermark">Watermark</a> instead.
+                </p>
                 <h3>Listing models</h3>
                 <p>
                   <code>GET /v1/models</code> returns the models available right now, in the same format as the OpenAI
@@ -505,14 +503,11 @@ const proseClasses =
 
                 <h2 id="models-bg">Модели</h2>
                 <p>В момента API-то предоставя следните модели. Подайте идентификатора на модела като <code>model</code> във всяка заявка.</p>
-                <div class="not-prose mt-5 overflow-hidden rounded-xl border border-line">
-                  {apiModels.map((m) => (
-                    <div class="grid min-h-12 grid-cols-[160px_1fr] items-center gap-3 border-b border-line px-4 py-2.5 text-sm last:border-b-0 sm:grid-cols-[200px_1fr]">
-                      <code class="font-mono text-[13px] text-ink">{m.id}</code>
-                      <span class="text-ink-2">{m.base.bg}</span>
-                    </div>
-                  ))}
-                </div>
+                <ModelList lang="bg" />
+                <p>
+                  Тези стойности на температурата дават най-добро качество на отговорите. Ако разчитате на водния знак,
+                  използвайте стойностите в раздел <a href="#watermark-bg">Воден знак</a>.
+                </p>
                 <h3>Списък с модели</h3>
                 <p>
                   <code>GET /v1/models</code> връща наличните в момента модели във формата на OpenAI Models API:

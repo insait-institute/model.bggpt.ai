@@ -1,0 +1,43 @@
+---
+/**
+ * The model list in /docs: id, what it is built on, what it is good at and the recommended temperatures.
+ * The data is in src/data/models.ts.
+ */
+import { apiModels } from '~/data/models';
+
+interface Props {
+  lang: 'en' | 'bg';
+}
+
+const { lang } = Astro.props;
+const t = {
+  en: { recommended: 'Recommended', for: 'for' },
+  bg: { recommended: 'Препоръчително', for: 'за' },
+}[lang];
+---
+
+<div class="not-prose mt-5 overflow-hidden rounded-xl border border-line">
+  {
+    apiModels.map((m) => (
+      <div class="grid gap-x-6 gap-y-1.5 border-b border-line px-4 py-4 text-sm last:border-b-0 sm:grid-cols-[220px_1fr]">
+        <div>
+          <code class="font-mono text-[13px] font-medium text-ink">{m.id}</code>
+          <div class="mt-1 text-[13px] text-muted">{m.base[lang]}</div>
+        </div>
+        <div>
+          <p class="leading-relaxed text-ink-2">{m.summary[lang]}</p>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-muted">
+            {t.recommended}:{' '}
+            {m.recommended.map((r, i) => (
+              <>
+                {i > 0 && '; '}
+                <code class="font-mono text-ink-2">temperature={r.temperature.toFixed(1)}</code>
+                {` ${t.for} ${r.use[lang]}`}
+              </>
+            ))}
+          </p>
+        </div>
+      </div>
+    ))
+  }
+</div>
