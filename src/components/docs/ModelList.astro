@@ -11,8 +11,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = {
-  en: { recommended: 'We recommend', for: 'for', and: ' and ', end: '.' },
-  bg: { recommended: 'Препоръчваме', for: 'за', and: ' и ', end: '.' },
+  en: { context: 'context', recommended: 'We recommend', for: 'for', and: ' and ', end: '.' },
+  bg: { context: 'контекст', recommended: 'Препоръчваме', for: 'за', and: ' и ', end: '.' },
 }[lang];
 ---
 
@@ -22,6 +22,9 @@ const t = {
       <div class="grid gap-x-6 gap-y-1.5 border-b border-line px-4 py-4 text-sm last:border-b-0 sm:grid-cols-[220px_1fr]">
         <div>
           <code class="font-mono text-[13px] font-medium text-ink">{m.id}</code>
+          <div class="mt-1 text-[13px] text-muted">
+            {t.context} {Math.round(m.maxModelLen / 1024)}k
+          </div>
         </div>
         <div>
           <p class="leading-relaxed text-ink-2">{m.summary[lang]}</p>

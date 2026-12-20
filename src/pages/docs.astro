@@ -69,6 +69,7 @@ for model in models.data:
 ];
 
 // Fields as returned by the live API. "created" is a sample timestamp.
+// Only a few models, to keep the example short: the live response lists all of them.
 const listModelsResponse = [
   {
     label: 'JSON',
@@ -76,7 +77,7 @@ const listModelsResponse = [
     code: JSON.stringify(
       {
         object: 'list',
-        data: apiModels.map((m) => ({
+        data: apiModels.slice(0, 2).map((m) => ({
           id: m.id,
           object: 'model',
           created: 1797607708,
@@ -385,7 +386,7 @@ const proseClasses =
                   Models API:
                 </p>
                 <CodeBlock tabs={listModels} {...copy.en} />
-                <p>Response:</p>
+                <p>Response, shortened to two models:</p>
                 <CodeBlock tabs={listModelsResponse} {...copy.en} />
 
                 <h2 id="chat-completions">Chat Completions</h2>
@@ -566,7 +567,7 @@ const proseClasses =
                   <code>GET /v1/models</code> връща наличните в момента модели във формата на OpenAI Models API:
                 </p>
                 <CodeBlock tabs={listModels} {...copy.bg} />
-                <p>Отговор:</p>
+                <p>Отговор, съкратен до два модела:</p>
                 <CodeBlock tabs={listModelsResponse} {...copy.bg} />
 
                 <h2 id="chat-completions-bg">Чат</h2>

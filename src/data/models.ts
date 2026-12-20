@@ -19,7 +19,8 @@ export interface SamplingPreset {
 export interface ApiModel {
   /** The id sent as `model` in API requests and returned by /v1/models. */
   id: string;
-  /** What the model is built on, shown in the model list. */
+  /** For a -long variant: the id of the model it extends; it shares that model's recommendations. */
+  longOf?: string;
   /** Context length, as `max_model_len` in /v1/models. */
   maxModelLen: number;
   /** A sentence on what the model is good at, shown in the model list. */
@@ -37,10 +38,10 @@ export interface ApiModel {
   };
 }
 
-export const apiModels: ApiModel[] = [
+const baseModels: ApiModel[] = [
   {
     id: 'BgGPT-4-Q3.8-27B',
-    maxModelLen: 131072, // 128k tokens
+    maxModelLen: 32768, // 32k tokens; BgGPT-4-Q3.8-27B-long takes 128k
     summary: {
       en: 'A general-purpose agentic model adapted to the Bulgarian context, especially strong at tasks that call for knowledge, logical reasoning, programming, information analysis and planning. Very well suited to writing Bulgarian text.',
       bg: 'Универсален агентен модел, адаптиран към българския контекст, който се отличава с особено силно представяне при задачи, изискващи знания, логически разсъждения, програмиране, анализ на информация и планиране. Много подходящ за създаване на текстове на български език.',
@@ -59,7 +60,7 @@ export const apiModels: ApiModel[] = [
   },
   {
     id: 'BgGPT-4-G4-31B',
-    maxModelLen: 131072, // 128k tokens
+    maxModelLen: 32768, // 32k tokens; BgGPT-4-G4-31B-long takes 128k
     summary: {
       en: 'A strong agentic model adapted to the Bulgarian context, very good at information analysis and working with external tools. Very well suited to writing and editing Bulgarian text.',
       bg: 'Силен агентен модел, адаптиран към българския контекст, който се справя много добре със задачи, включващи анализ на информация и работа с външни инструменти. Много подходящ за създаване и редактиране на текстове на български език.',
@@ -91,10 +92,27 @@ export const apiModels: ApiModel[] = [
   },
 ];
 
-/** The model used in the code examples. */
+/** The -long variant of a model: the same model with a 128k-token context, and the same recommendations. */
+const longVariant = (m: ApiModel): ApiModel => ({
+  ...m,
+  id: `${m.id}-long`,
+  longOf: m.id,
+  maxModelLen: 131072, // 128k tokens
+  summary: {
+    en: `The same model as ${m.id}, for long inputs: it takes up to 128k tokens of context, where ${m.id} takes 32k.`,
+    bg: `Същият модел като ${m.id}, за дълги входни текстове: приема контекст до 128k токена, а ${m.id} – до 32k.`,
+  },
+});
+
+/** Every model, each BgGPT 4 model followed by its -long variant. */
+export const apiModels: ApiModel[] = baseModels.flatMap((m) =>
+  m.id.startsWith('BgGPT-4-') ? [m, longVariant(m)] : [m]
+);
+
 // TODO: the BgGPT 4 blog post, once it is published.
 export const MODELS_POST_HREF = '/blog';
 
+/** The model used in the code examples. */
 export const DEFAULT_MODEL = apiModels[0];
 
 /** Formats a preset's sampling values as API parameters, e.g. "temperature=0.5, min_p=0.05" (thinking is shown apart). */
