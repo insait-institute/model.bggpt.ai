@@ -106,7 +106,7 @@ response = client.chat.completions.create(
         {"role": "user", "content": "Кога е основан Софийският университет?"}
     ],
     max_tokens=16384,
-    temperature=0.3,
+    temperature=0.6,
 )
 print(response.choices[0].message.content)`;
 
@@ -119,7 +119,7 @@ const chatCurl = `curl -X POST ${apiServer}/v1/chat/completions \\
       {"role": "user", "content": "Кога е основан Софийският университет?"}
     ],
     "max_tokens": 16384,
-    "temperature": 0.3
+    "temperature": 0.6
   }'`;
 
 const chatTabs = (systemPrompt: string) => [
@@ -442,7 +442,7 @@ const proseClasses =
                 <p>In accordance with the Terms of Service, texts generated or processed through the BgGPT API, on bggpt.ai and in the BgGPT mobile app carry an invisible, machine-readable mark (a “watermark”), which allows later verification of whether a given text was generated or processed with BgGPT. This makes it easier to integrate BgGPT into third-party products and services, as it helps their providers meet the applicable requirements for marking generated or processed content under the EU Artificial Intelligence Act (AI Act).</p>
                 <p>As a balance between response quality and watermark reliability, we recommend the following values for each model:</p>
                 <WatermarkSettings lang="en" />
-                <p>With other values it cannot be guaranteed that the watermark remains as effective and reliable: at a lower <code>temperature</code> (including 0), or when word choice is restricted further, e.g. by a lower <code>top_p</code>, <code>top_k</code> or a higher <code>min_p</code>, the watermark becomes weaker or disappears. Very short texts might be too short for reliable watermark detection. Given the current state of the technology, a “very short text” currently means a text shorter than 200 tokens.</p>
+                <p>With other values it cannot be guaranteed that the watermark remains as effective and reliable: at a lower <code>temperature</code> (including 0), at a higher <code>reasoning_effort</code>, or when word choice is restricted further, e.g. by a lower <code>top_p</code>, <code>top_k</code> or a higher <code>min_p</code>, the watermark becomes weaker or disappears. Very short texts might be too short for reliable watermark detection. Given the current state of the technology, a “very short text” currently means a text shorter than 200 tokens.</p>
 
                 <p>The watermark is applied to answers of the models in the table above, generated since the date given for each, through the BgGPT API, on bggpt.ai and in the BgGPT mobile app. The watermark may not be reliably detected in very short texts or in texts that leave little choice of words (e.g. program code or highly factual text). A text that has been translated, edited, paraphrased or substantially changed after it was generated may also lose its watermark.</p>
 
@@ -575,7 +575,7 @@ const proseClasses =
                 <p>Съгласно Общите условия, текстовете, генерирани или обработвани чрез BgGPT API, bggpt.ai и мобилното приложение на BgGPT, са маркирани с невидима машинночетима маркировка („воден знак“), която позволява последваща проверка дали даден текст е генериран или обработен с BgGPT. Тази функционалност улеснява интегрирането на BgGPT в продукти и услуги на трети страни, като подпомага доставчиците им при изпълнението на приложимите изисквания за маркиране на генерираното или обработено съдържание съгласно европейския Акт за изкуствения интелект (EU AI Act).</p>
                 <p>За баланс между качеството на отговорите и надеждността на водния знак препоръчваме следните стойности за всеки модел:</p>
                 <WatermarkSettings lang="bg" />
-                <p>При използване на други стойности не може да се гарантира, че се запазва нивото на ефективност и надеждност на водния знак: при по-ниска <code>temperature</code> (включително 0) или при по-силно ограничаване на избора на думи, например чрез по-ниски стойности на <code>top_p</code> и <code>top_k</code> или по-високи стойности на <code>min_p</code>, той отслабва или липсва. Много кратките текстове може да са твърде кратки за ефективно засичане на воден знак. С оглед развитието на технологиите понастоящем „много кратък текст“ означава текст с дължина под 200 токена.</p>
+                <p>При използване на други стойности не може да се гарантира, че се запазва нивото на ефективност и надеждност на водния знак: при по-ниска <code>temperature</code> (включително 0), по-високи стойности на <code>reasoning_effort</code> или по-силно ограничаване на избора на думи, например чрез по-ниски стойности на <code>top_p</code> и <code>top_k</code> или по-високи стойности на <code>min_p</code>, той отслабва или липсва. Много кратките текстове може да са твърде кратки за ефективно засичане на воден знак. С оглед развитието на технологиите понастоящем „много кратък текст“ означава текст с дължина под 200 токена.</p>
 
                 <p>Водният знак се прилага към отговорите на моделите от таблицата по-горе в BgGPT API, в bggpt.ai и в мобилното приложение на BgGPT, генерирани от посочената за всеки модел дата нататък. Маркировката може да не бъде надеждно открита при много кратък текст или текст с ограничени възможности за избор на думи (напр. програмен код или силно фактологичен текст). Текст, който е преведен, редактиран, перифразиран или съществено променен след генерирането му, също може да изгуби водния си знак.</p>
 

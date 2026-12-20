@@ -8,9 +8,14 @@
 
 type L = { en: string; bg: string };
 
+/** Thinking: off or on, or the effort level for models that have levels. */
+export type Thinking = 'off' | 'on' | 'low' | 'medium' | 'xhigh';
+
 export interface SamplingPreset {
   temperature: number;
   min_p?: number;
+  /** Leave out for models without thinking. */
+  thinking?: Thinking;
 }
 
 export interface ApiModel {
@@ -20,10 +25,12 @@ export interface ApiModel {
   base: L;
   /** Context length, as `max_model_len` in /v1/models. */
   maxModelLen: number;
-  /** Watermark: recommended sampling values and since when answers are watermarked. */
+  /** Watermark: recommended sampling values per prompt type and since when answers are watermarked. */
   watermark: {
     everyday: SamplingPreset;
     creative: SamplingPreset;
+    /** null = no recommendation for reasoning prompts (shown as a dash). */
+    reasoning: SamplingPreset | null;
     /** null = not watermarked yet. */
     since: L | null;
   };
@@ -35,10 +42,11 @@ export const apiModels: ApiModel[] = [
     base: { en: 'Based on Gemma', bg: 'Базиран на Gemma' },
     maxModelLen: 131072, // 128k tokens
     watermark: {
-      // TODO: placeholder values copied from bggpt-gemma-3-27b — confirm per model.
-      everyday: { temperature: 0.3 },
-      creative: { temperature: 0.5, min_p: 0.05 },
-      since: null,
+      // From the temperature × thinking study of gemma-4-31B-it-bg-GRPO-langfix-v2.
+      everyday: { temperature: 0.6, thinking: 'off' },
+      creative: { temperature: 0.6, thinking: 'on' },
+      reasoning: { temperature: 1.0, thinking: 'on' },
+      since: { en: '21 December 2026', bg: '21 декември 2026 г.' },
     },
   },
   {
@@ -46,10 +54,11 @@ export const apiModels: ApiModel[] = [
     base: { en: 'Based on Qwen', bg: 'Базиран на Qwen' },
     maxModelLen: 131072, // 128k tokens
     watermark: {
-      // TODO: placeholder values copied from bggpt-gemma-3-27b — confirm per model.
-      everyday: { temperature: 0.3 },
-      creative: { temperature: 0.5, min_p: 0.05 },
-      since: null,
+      // From the temperature × thinking study of Qwen3.8-27B-bg-GRPO-langfix.
+      everyday: { temperature: 0.8, thinking: 'off' },
+      creative: { temperature: 0.6, thinking: 'off' },
+      reasoning: { temperature: 0.8, thinking: 'xhigh' },
+      since: { en: '21 December 2026', bg: '21 декември 2026 г.' },
     },
   },
   {
@@ -59,6 +68,7 @@ export const apiModels: ApiModel[] = [
     watermark: {
       everyday: { temperature: 0.3 },
       creative: { temperature: 0.5, min_p: 0.05 },
+      reasoning: null,
       since: { en: '2 December 2026', bg: '2 декември 2026 г.' },
     },
   },
@@ -67,8 +77,9 @@ export const apiModels: ApiModel[] = [
 /** The model used in the code examples. */
 export const DEFAULT_MODEL = apiModels[0];
 
-/** Formats a preset as API parameters, e.g. "temperature=0.5, min_p=0.05". */
+/** Formats a preset's sampling values as API parameters, e.g. "temperature=0.5, min_p=0.05" (thinking is shown apart). */
 export const formatPreset = (p: SamplingPreset) =>
   Object.entries(p)
-    .map(([k, v]) => `${k}=${v}`)
+    .filter(([k]) => k !== 'thinking')
+    .map(([k, v]) => `${k}=${Number.isInteger(v) ? Number(v).toFixed(1) : v}`)
     .join(', ');
