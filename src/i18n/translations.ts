@@ -62,7 +62,7 @@ export const home = {
       {
         icon: 'tabler:box',
         title: 'Compact',
-        text: 'Powerful and capable, yet compact: highly optimized versions run locally, on your own infrastructure, with full control of your data. They come under free licenses and can be used even for commercial purposes.',
+        text: 'Powerful and capable, yet compact: highly optimized versions run locally, on your own infrastructure, with full control of your data. They come under free licenses and can be used for commercial purposes too.',
       },
       {
         icon: 'tabler:bulb',
@@ -72,7 +72,7 @@ export const home = {
       {
         icon: 'tabler:tool',
         title: 'Capable',
-        text: 'Reason, use tools and carry out multi-step tasks – a foundation for AI agents and workflow automation in business, administration, law and education.',
+        text: 'Reason, use tools and carry out multi-step tasks – a foundation for AI agents, innovative new products and more efficient processes in business and public administration.',
       },
     ],
     api: {
@@ -101,7 +101,7 @@ export const home = {
       {
         icon: 'tabler:box',
         title: 'Компактни',
-        text: 'Освен мощни и способни, моделите са и компактни – силно оптимизираните им версии работят локално, в собствената Ви инфраструктура, с пълен контрол върху данните. Предоставят се под свободни лицензи и могат да се използват дори за търговски цели.',
+        text: 'Освен мощни и способни, моделите са и компактни – силно оптимизираните им версии работят локално, в собствената Ви инфраструктура, с пълен контрол върху данните. Предоставят се под свободни лицензи и могат да се използват и за търговски цели.',
       },
       {
         icon: 'tabler:bulb',
@@ -111,7 +111,7 @@ export const home = {
       {
         icon: 'tabler:tool',
         title: 'Способни',
-        text: 'Разсъждават логически, използват инструменти и изпълняват многоетапни задачи – основа за AI агенти и автоматизация в бизнеса, администрацията, правото и образованието.',
+        text: 'Разсъждават логически, използват инструменти и изпълняват многоетапни задачи – основа за AI агенти, нови иновативни продукти и по-ефективни процеси в бизнеса и държавната администрация.',
       },
     ],
     api: {
