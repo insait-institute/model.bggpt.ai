@@ -77,7 +77,7 @@ export const home = {
     ],
     api: {
       title: 'Accessible BgGPT API',
-      text: 'INSAIT gives citizens and organizations free access to the latest BgGPT 4 models for testing, pilot projects and light workloads. This way it supports the adoption of AI and helps industry start projects without an upfront investment in expensive hardware.',
+      text: 'INSAIT gives citizens and organizations free API access to the latest BgGPT models for testing, pilot projects and light workloads. This way we support the adoption of AI and help projects start right away, without an upfront investment in hardware.',
       request: 'Get <span class="text-accent">API</span> Access',
       docs: 'API Documentation',
       download: 'Download from HuggingFace',
@@ -116,7 +116,7 @@ export const home = {
     ],
     api: {
       title: 'Достъпен BgGPT API',
-      text: 'INSAIT предоставя на граждани и организации безплатен достъп до най-новите BgGPT 4 модели за тестове, пилотни проекти и работа при неголямо натоварване. Така подпомага навлизането на AI технологии и стартирането на проекти в индустрията без нужда от начална инвестиция в скъп хардуер.',
+      text: 'INSAIT предоставя на граждани и организации безплатен API достъп до най-новите BgGPT модели за тестове, пилотни проекти и работа при неголямо натоварване. Така подпомагаме навлизането на AI технологии и стартирането на проекти моментално, без нужда от начална инвестиция в хардуер.',
       request: 'Заяви <span class="text-accent">API</span> достъп',
       docs: 'Документация на API',
       download: 'Изтегли от HuggingFace',
