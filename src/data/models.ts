@@ -2,8 +2,6 @@
  * Models served by the BgGPT API — the single place to edit model names and per-model settings.
  * Used by /docs: the model list, the code examples (DEFAULT_MODEL), the /v1/models example
  * response and the per-model watermark settings.
- *
- * Names are provisional and will change before the BgGPT 4 release.
  */
 
 type L = { en: string; bg: string };
@@ -38,8 +36,8 @@ export interface ApiModel {
 
 export const apiModels: ApiModel[] = [
   {
-    id: 'bggpt_4_gemma',
-    base: { en: 'Based on Gemma', bg: 'Базиран на Gemma' },
+    id: 'BgGPT-4-G4-31B',
+    base: { en: 'BgGPT 4, based on Gemma 4 31B', bg: 'BgGPT 4, базиран на Gemma 4 31B' },
     maxModelLen: 131072, // 128k tokens
     watermark: {
       // From the temperature × thinking study of gemma-4-31B-it-bg-GRPO-langfix-v2.
@@ -50,8 +48,8 @@ export const apiModels: ApiModel[] = [
     },
   },
   {
-    id: 'bggpt_4_qwen',
-    base: { en: 'Based on Qwen', bg: 'Базиран на Qwen' },
+    id: 'BgGPT-4-Q3.8-27B',
+    base: { en: 'BgGPT 4, based on Qwen 3.8 27B', bg: 'BgGPT 4, базиран на Qwen 3.8 27B' },
     maxModelLen: 131072, // 128k tokens
     watermark: {
       // From the temperature × thinking study of Qwen3.8-27B-bg-GRPO-langfix.
