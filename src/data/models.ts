@@ -1,7 +1,7 @@
 /**
  * Models served by the BgGPT API — the single place to edit model names and per-model settings.
  * Used by /docs: the model list, the code examples (DEFAULT_MODEL), the /v1/models example
- * response and the per-model watermark settings.
+ * response, the thinking levels and the per-model watermark settings.
  */
 
 type L = { en: string; bg: string };
@@ -23,6 +23,11 @@ export interface ApiModel {
   longOf?: string;
   /** True if the model takes no image input through the API; noted in the model list. */
   noImageInput?: boolean;
+  /**
+   * The `reasoning_effort` values the API accepts for this model: "none" turns thinking off, and any
+   * other value is rejected with 400. null = the model does not think and ignores reasoning_effort.
+   */
+  reasoningEfforts: string[] | null;
   /** Context length, as `max_model_len` in /v1/models. */
   maxModelLen: number;
   /** A sentence on what the model is good at, shown in the model list. */
@@ -43,6 +48,8 @@ export interface ApiModel {
 const baseModels: ApiModel[] = [
   {
     id: 'BgGPT-4-Q3.8-27B',
+    // Checked against the live API on 20 December 2026; the -long variant accepts the same.
+    reasoningEfforts: ['none', 'low', 'medium', 'xhigh'],
     maxModelLen: 32768, // 32k tokens; BgGPT-4-Q3.8-27B-long takes 128k
     summary: {
       en: 'A general-purpose agentic model adapted to the Bulgarian context, especially strong at tasks that call for knowledge, logical reasoning, programming, information analysis and planning. Very well suited to writing Bulgarian text.',
@@ -63,6 +70,8 @@ const baseModels: ApiModel[] = [
   {
     id: 'BgGPT-4-G4-31B',
     noImageInput: true,
+    // Checked against the live API on 20 December 2026; the -long variant accepts the same.
+    reasoningEfforts: ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'],
     maxModelLen: 32768, // 32k tokens; BgGPT-4-G4-31B-long takes 128k
     summary: {
       en: 'A strong agentic model adapted to the Bulgarian context, very good at information analysis and working with external tools. Very well suited to writing and editing Bulgarian text.',
@@ -79,6 +88,7 @@ const baseModels: ApiModel[] = [
   },
   {
     id: 'bggpt-gemma-3-27b-fp8',
+    reasoningEfforts: null,
     maxModelLen: 65536,
     summary: {
       en: 'The previous generation, still available.',

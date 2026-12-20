@@ -4,6 +4,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import CodeBlock from '~/components/docs/CodeBlock.astro';
 import ModelList from '~/components/docs/ModelList.astro';
 import WatermarkSettings from '~/components/docs/WatermarkSettings.astro';
+import ThinkingLevels from '~/components/docs/ThinkingLevels.astro';
 import { apiModels, DEFAULT_MODEL, MODELS_POST_HREF } from '~/data/models';
 
 const metadata = {
@@ -26,6 +27,7 @@ const toc = {
     ['models', 'Models'],
     ['chat-completions', 'Chat'],
     ['streaming', 'Streaming'],
+    ['thinking', 'Thinking'],
     ['tool-calling', 'Tool Calling'],
     ['vision', 'Vision'],
     ['watermark', 'Watermark'],
@@ -35,6 +37,7 @@ const toc = {
     ['models-bg', 'Модели'],
     ['chat-completions-bg', 'Чат'],
     ['streaming-bg', 'Стрийминг'],
+    ['thinking-bg', 'Разсъждение'],
     ['tool-calling-bg', 'Функции'],
     ['vision-bg', 'Изображения'],
     ['watermark-bg', 'Воден знак'],
@@ -148,6 +151,40 @@ for chunk in stream:
     delta = chunk.choices[0].delta
     if delta.content:
         print(delta.content, end="", flush=True)`,
+  },
+];
+
+const thinking = (effortComment: string, reasoningComment: string, answerComment: string) => [
+  {
+    label: 'Python',
+    lang: 'python' as const,
+    code: `response = client.chat.completions.create(
+    model="${apiModel}",
+    messages=[
+        {"role": "user", "content": "Колко е 17 * 23?"}
+    ],
+    max_tokens=16384,
+    reasoning_effort="xhigh",  # ${effortComment}
+)
+
+message = response.choices[0].message
+print(message.reasoning)  # ${reasoningComment}
+print(message.content)    # ${answerComment}`,
+  },
+  {
+    label: 'curl',
+    lang: 'bash' as const,
+    code: `curl -X POST ${apiServer}/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -d '{
+    "model": "${apiModel}",
+    "messages": [
+      {"role": "user", "content": "Колко е 17 * 23?"}
+    ],
+    "max_tokens": 16384,
+    "reasoning_effort": "none"
+  }'`,
   },
 ];
 
@@ -398,6 +435,32 @@ const proseClasses =
                 </p>
                 <CodeBlock tabs={streaming} {...copy.en} />
 
+                <h2 id="thinking">Thinking</h2>
+                <p>
+                  The BgGPT 4 models think before they answer: by default they first write out their reasoning and then
+                  the answer. The reasoning comes separately, in <code>message.reasoning</code> or, when streaming, in{' '}
+                  <code>delta.reasoning</code>; <code>content</code> holds only the answer. BgGPT 3 does not think.
+                </p>
+                <p>
+                  Set how much the model thinks with <code>reasoning_effort</code>. <code>"none"</code> turns thinking
+                  off, so the answer comes faster and uses fewer tokens. The models accept different values:
+                </p>
+                <ThinkingLevels lang="en" />
+                <p>
+                  A value the model does not accept is rejected with error 400. Thinking counts toward{' '}
+                  <code>max_tokens</code>: with thinking on, leave enough room (several thousand tokens for hard tasks),
+                  or <code>content</code> may come back empty.
+                </p>
+                <CodeBlock
+                  tabs={thinking('"none" turns thinking off', 'the reasoning (None with thinking off)', 'the answer')}
+                  {...copy.en}
+                />
+                <p>
+                  In the <a href="#watermark">Watermark</a> table, “thinking off” means{' '}
+                  <code>reasoning_effort="none"</code>, “thinking on” means leaving <code>reasoning_effort</code> out,
+                  and “thinking: xhigh” means <code>reasoning_effort="xhigh"</code>.
+                </p>
+
                 <h2 id="tool-calling">Tool Calling</h2>
                 <p>
                   BgGPT supports OpenAI-compatible tool calling. Define tools as JSON schemas, and the model will decide
@@ -578,6 +641,34 @@ const proseClasses =
                   Задайте <code>stream=True</code>, за да получавате токените в реално време:
                 </p>
                 <CodeBlock tabs={streaming} {...copy.bg} />
+
+                <h2 id="thinking-bg">Разсъждение</h2>
+                <p>
+                  Моделите BgGPT 4 разсъждават, преди да отговорят: по подразбиране първо излагат разсъжденията си, а
+                  след това дават отговора. Разсъжденията се връщат отделно от отговора, в полето <code>reasoning</code>{' '}
+                  (<code>message.reasoning</code>, а при стрийминг &ndash; <code>delta.reasoning</code>);{' '}
+                  <code>content</code> съдържа само отговора. BgGPT 3 не разсъждава.
+                </p>
+                <p>
+                  Колко да разсъждава моделът, се задава с <code>reasoning_effort</code>. Стойността <code>"none"</code>{' '}
+                  изключва разсъжденията: отговорът идва по-бързо и с по-малко токени. Моделите приемат различни
+                  стойности:
+                </p>
+                <ThinkingLevels lang="bg" />
+                <p>
+                  Стойност, която моделът не приема, се отхвърля с грешка 400. Разсъжденията се броят в{' '}
+                  <code>max_tokens</code>: при включено разсъждение оставете достатъчно място (няколко хиляди токена за
+                  трудни задачи), иначе <code>content</code> може да остане празно.
+                </p>
+                <CodeBlock
+                  tabs={thinking('"none" изключва разсъжденията', 'разсъжденията (None без разсъждение)', 'отговорът')}
+                  {...copy.bg}
+                />
+                <p>
+                  В таблицата в раздел <a href="#watermark-bg">Воден знак</a> „без разсъждение“ означава{' '}
+                  <code>reasoning_effort="none"</code>, „с разсъждение“ &ndash; без да се задава{' '}
+                  <code>reasoning_effort</code>, а „разсъждение: xhigh“ &ndash; <code>reasoning_effort="xhigh"</code>.
+                </p>
 
                 <h2 id="tool-calling-bg">Извикване на функции</h2>
                 <p>
