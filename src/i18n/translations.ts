@@ -55,19 +55,19 @@ export const home = {
     intro: {
       lead: '<strong>BgGPT</strong> is a series of free, open AI models for the Bulgarian language. Built by <strong>INSAIT</strong> for Bulgarian citizens, businesses and institutions.',
       impact:
-        'With over 450,000 downloads so far, BgGPT is already used by government institutions, municipalities and companies in their everyday work. BgGPT is an important step towards Bulgaria’s technological independence in AI – with sovereign models that know Bulgarian and stay under the control of those who use them.',
+        'BgGPT is already used by government institutions, municipalities and companies in their everyday work. BgGPT is an important step towards Bulgaria’s technological independence in AI – with sovereign models that know Bulgarian and stay under the control of those who use them.',
     },
     pillarsEyebrow: 'The advantages of BgGPT',
     pillars: [
       {
         icon: 'tabler:box',
         title: 'Compact',
-        text: 'Powerful and capable, yet compact: highly optimized versions run locally, on your own infrastructure, with full control of your data. Free under Apache 2.0, commercial use included.',
+        text: 'Powerful and capable, yet compact: highly optimized versions run locally, on your own infrastructure, with full control of your data. They come under free licenses and can be used even for commercial purposes.',
       },
       {
         icon: 'tabler:bulb',
         title: 'Intelligent',
-        text: 'Specialized for the Bulgarian context – from legislation and law to history, culture and school exams – while keeping the intelligence and knowledge of the models they build on. The highest average score among all evaluated open-weight models on Bulgaria-related tasks.',
+        text: 'Trained to understand the Bulgarian language and context in depth, while keeping the intelligence and knowledge of the models they build on.',
       },
       {
         icon: 'tabler:tool',
@@ -94,19 +94,19 @@ export const home = {
     intro: {
       lead: '<strong>BgGPT</strong> е серия безплатни отворени AI модели за български език. Създадени от <strong>INSAIT</strong> за българските граждани, бизнес и институции.',
       impact:
-        'С над 450 000 изтегляния досега BgGPT вече се използва от държавни институции, общини и компании в ежедневната им работа. BgGPT е важна стъпка към технологичната независимост на България в областта на изкуствения интелект – със суверенни модели, които знаят български и остават под контрола на организациите, които ги използват.',
+        'BgGPT вече се използва от държавни институции, общини и компании в ежедневната им работа. BgGPT е важна стъпка към технологичната независимост на България в областта на изкуствения интелект – със суверенни модели, които знаят български и остават под контрола на организациите, които ги използват.',
     },
     pillarsEyebrow: 'Предимствата на BgGPT',
     pillars: [
       {
         icon: 'tabler:box',
         title: 'Компактни',
-        text: 'Освен мощни и способни, моделите са и компактни – силно оптимизираните им версии работят локално, в собствената Ви инфраструктура, с пълен контрол върху данните. Свободен лиценз Apache 2.0, включително за търговски цели.',
+        text: 'Освен мощни и способни, моделите са и компактни – силно оптимизираните им версии работят локално, в собствената Ви инфраструктура, с пълен контрол върху данните. Предоставят се под свободни лицензи и могат да се използват дори за търговски цели.',
       },
       {
         icon: 'tabler:bulb',
         title: 'Интелигентни',
-        text: 'Специализирани за българския контекст – от законодателство и право до история, култура и матури – като запазват интелигентността и знанията на базовите модели. Най-висок среден резултат сред всички оценени модели с отворени тегла при задачи, свързани с България.',
+        text: 'Обучени да разбират в дълбочина българския език и контекст, като запазват интелигентността и знанията на базовите модели, върху които са изградени.',
       },
       {
         icon: 'tabler:tool',
