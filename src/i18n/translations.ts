@@ -60,19 +60,19 @@ export const home = {
     pillarsEyebrow: 'The advantages of BgGPT',
     pillars: [
       {
-        icon: 'tabler:box',
-        title: 'Compact',
-        text: 'Powerful and capable, yet compact: highly optimized versions run locally, on your own infrastructure, with full control of your data. They come under free licenses and can be used for commercial purposes too.',
+        icon: 'tabler:bolt',
+        title: 'Powerful',
+        text: 'Leading results on tasks related to Bulgaria, on par with or better than models 10–100× larger. They reason directly in Bulgarian, use tools and carry out multi-step tasks, enabling AI agents and the automation of workflows.',
       },
       {
-        icon: 'tabler:bulb',
-        title: 'Intelligent',
-        text: 'Trained to understand the Bulgarian language and context in depth, while keeping the intelligence and knowledge of the models they build on.',
+        icon: 'tabler:coin',
+        title: 'Cost-efficient',
+        text: 'Leading results with models that run on a single, relatively inexpensive consumer GPU. Low hardware requirements significantly reduce deployment and operating costs and make AI usable at scale.',
       },
       {
-        icon: 'tabler:tool',
-        title: 'Capable',
-        text: 'Reason, use tools and carry out multi-step tasks – a foundation for AI agents, innovative new products and more efficient processes in business and public administration.',
+        icon: 'tabler:shield-lock',
+        title: 'Sovereign',
+        text: 'They run locally, on your own infrastructure, with full control over your data and no dependence on external AI service providers. The free Apache 2.0 license allows using and modifying them, and building your own products and services, without licensing fees.',
       },
     ],
     api: {
@@ -99,19 +99,19 @@ export const home = {
     pillarsEyebrow: 'Предимствата на BgGPT',
     pillars: [
       {
-        icon: 'tabler:box',
-        title: 'Компактни',
-        text: 'Освен мощни и способни, моделите са и компактни – силно оптимизираните им версии работят локално, в собствената Ви инфраструктура, с пълен контрол върху данните. Предоставят се под свободни лицензи и могат да се използват и за търговски цели.',
+        icon: 'tabler:bolt',
+        title: 'Мощни',
+        text: 'Постигат водещи резултати при задачи, свързани с България, съпоставими с или по-добри от тези на модели, които са 10–100 пъти по-големи. Разсъждават директно на български, използват инструменти и изпълняват многоетапни задачи, позволявайки разработването на AI агенти и автоматизацията на работни процеси.',
       },
       {
-        icon: 'tabler:bulb',
-        title: 'Интелигентни',
-        text: 'Обучени да разбират в дълбочина българския език и контекст, като запазват интелигентността и знанията на базовите модели, върху които са изградени.',
+        icon: 'tabler:coin',
+        title: 'Икономични',
+        text: 'Постигат водещи резултати с модели, които работят на една сравнително евтина потребителска видеокарта. Ниските хардуерни изисквания значително намаляват разходите за внедряване и експлоатация и позволяват широкомащабно използване на AI.',
       },
       {
-        icon: 'tabler:tool',
-        title: 'Способни',
-        text: 'Разсъждават логически, използват инструменти и изпълняват многоетапни задачи – основа за AI агенти, нови иновативни продукти и по-ефективни процеси в бизнеса и държавната администрация.',
+        icon: 'tabler:shield-lock',
+        title: 'Суверенни',
+        text: 'Работят локално, в собствената Ви инфраструктура, с пълен контрол върху данните и без зависимост от външни доставчици на AI услуги. Свободният лиценз Apache 2.0 позволява използване, модифициране и разработване на собствени продукти и услуги без лицензионни такси.',
       },
     ],
     api: {
