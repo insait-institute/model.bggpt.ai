@@ -70,11 +70,11 @@ const pillApi = `${pill} border-accent text-ink hover:bg-accent/5`;
 
             {/* 2. BgGPT 4 announcement: a compact tile in INSAIT's dark grey (#232323), its actions just below. Inverted in dark mode: a light tile on the dark page. */}
             <div class={`${gap} flex w-full max-w-[880px] flex-col items-center`}>
-              <div class="flex w-full flex-col items-center rounded-panel bg-[#232323] px-6 py-4 text-white md:py-5 dark:bg-ink dark:text-surface">
+              <div class="flex w-full flex-col items-center rounded-panel bg-[#232323] px-6 py-4 text-white md:py-5 dark:bg-[#F1EDE8] dark:text-[#29231F]">
                 <h2 class="text-[clamp(30px,3.6vw,44px)] font-semibold leading-tight tracking-[-0.025em]">
                   BgGPT <span class="text-brand">4</span> {lang === 'en' ? 'is here' : 'е тук'}
                 </h2>
-                <p class="mt-2 max-w-[780px] text-[17px] leading-relaxed text-white/85 md:text-[19px] dark:text-surface/80">
+                <p class="mt-2 max-w-[780px] text-[17px] leading-relaxed text-white/85 md:text-[19px] dark:text-[#29231F]/80">
                   {t.announcement.text}
                 </p>
               </div>
