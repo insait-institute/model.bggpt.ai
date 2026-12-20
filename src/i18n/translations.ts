@@ -47,7 +47,7 @@ export const home = {
   en: {
     title: 'Free, powerful and cost-efficient<br />AI for Bulgaria',
     announcement: {
-      text: 'A new family of AI models that outperform many larger open models in the Bulgarian context – capable, available through an API and deployable on consumer hardware.',
+      text: 'A new family of AI models that outperform many larger open models in the Bulgarian context – capable and compact, available through an API and deployable on consumer hardware.',
       readMore: 'Read more',
       api: 'Get <span class="text-accent">API</span> Access',
       download: 'Download',
@@ -55,7 +55,7 @@ export const home = {
     intro: {
       lead: '<strong>BgGPT</strong> is a series of open AI models for the Bulgarian language. Built by <strong>INSAIT</strong> for Bulgarian citizens, businesses and institutions.',
       impact:
-        'With over 450,000 downloads so far, BgGPT is already used by government institutions, municipalities and companies in their everyday work. BgGPT 4 is an important step towards Bulgaria’s technological independence in AI – with sovereign models that speak Bulgarian and stay under the control of those who use them.',
+        'With over 450,000 downloads so far, BgGPT is already used by government institutions, municipalities and companies in their everyday work. BgGPT is an important step towards Bulgaria’s technological independence in AI – with sovereign models that know Bulgarian and stay under the control of those who use them.',
     },
     pillarsEyebrow: 'The advantages of BgGPT',
     pillars: [
@@ -86,7 +86,7 @@ export const home = {
   bg: {
     title: 'Безплатен, мощен и икономичен<br />изкуствен интелект за България',
     announcement: {
-      text: 'Ново семейство AI модели, които превъзхождат много по-големи отворени модели в българския контекст – способни, достъпни през API и подходящи за внедряване на потребителски хардуер.',
+      text: 'Ново семейство AI модели, които превъзхождат много по-големи отворени модели в българския контекст – способни и компактни, достъпни през API и подходящи за внедряване на потребителски хардуер.',
       readMore: 'Прочети повече',
       api: 'Заяви <span class="text-accent">API</span> достъп',
       download: 'Изтегли',
@@ -94,7 +94,7 @@ export const home = {
     intro: {
       lead: '<strong>BgGPT</strong> е серия отворени AI модели за български език. Създадени от <strong>INSAIT</strong> за българските граждани, бизнес и институции.',
       impact:
-        'С над 450 000 изтегляния досега BgGPT вече се използва от държавни институции, общини и компании в ежедневната им работа. BgGPT 4 е важна стъпка към технологичната независимост на България в областта на изкуствения интелект – със суверенни модели, които говорят български и остават под контрола на организациите, които ги използват.',
+        'С над 450 000 изтегляния досега BgGPT вече се използва от държавни институции, общини и компании в ежедневната им работа. BgGPT е важна стъпка към технологичната независимост на България в областта на изкуствения интелект – със суверенни модели, които знаят български и остават под контрола на организациите, които ги използват.',
     },
     pillarsEyebrow: 'Предимствата на BgGPT',
     pillars: [
