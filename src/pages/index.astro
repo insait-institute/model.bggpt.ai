@@ -103,7 +103,7 @@ const pillApi = `${pill} border-accent text-ink hover:bg-accent/5`;
               <div class="eyebrow">{t.pillarsEyebrow}</div>
               <div class="mt-6 grid gap-4 text-left md:grid-cols-3">
                 {t.pillars.map((p) => (
-                  <div class="relative flex flex-col overflow-hidden rounded-panel border border-line bg-surface p-7 shadow-sm">
+                  <div class="relative flex flex-col overflow-hidden rounded-panel border border-accent/15 bg-surface bg-gradient-to-b from-accent/[0.06] to-accent/[0.015] p-7 shadow-sm">
                     <div class="absolute inset-x-0 top-0 h-1 bg-accent" aria-hidden="true" />
                     <Icon name={p.icon} class="h-9 w-9 text-ink" aria-hidden="true" />
                     <h2 class="mt-4 text-2xl font-semibold tracking-[-0.015em] text-ink">{p.title}</h2>
