@@ -23,7 +23,7 @@ export const headerData = {
   ],
 };
 
-const huggingFaceHref = 'https://huggingface.co/collections/INSAIT-Institute/bggpt-gemma-3-685a5c099b4f0c4977f46488';
+const huggingFaceHref = 'https://huggingface.co/collections/INSAIT-Institute/bggpt-4';
 
 export const footerDataEn = {
   links: [
