@@ -17,14 +17,18 @@ const t = {
     model: 'Model',
     values: 'Accepted values',
     off: 'thinking off',
-    on: 'leave reasoning_effort out: thinking on',
+    on: 'thinking on',
+    omitted: 'leaving it out',
+    or: 'or',
   },
   bg: {
     caption: 'Стойности на reasoning_effort според модела',
     model: 'Модел',
     values: 'Приемани стойности',
     off: 'без разсъждение',
-    on: 'без reasoning_effort: с разсъждение',
+    on: 'с разсъждение',
+    omitted: 'без да се задава',
+    or: 'или',
   },
 }[lang];
 
@@ -53,7 +57,9 @@ const code = 'font-mono text-[12px] text-ink-2';
               <td class={`${cell} pr-0`}>
                 {m.reasoningEfforts === 'on-off' ? (
                   <>
-                    <code class={code}>"none"</code> – {t.off}; {t.on}
+                    <code class={code}>"none"</code> – {t.off}; <code class={code}>"low"</code>,{' '}
+                    <code class={code}>"medium"</code>, <code class={code}>"high"</code>
+                    {` ${t.or} ${t.omitted} – ${t.on}`}
                   </>
                 ) : (
                   <code class={code}>{(m.reasoningEfforts as string[]).map((v) => `"${v}"`).join(', ')}</code>

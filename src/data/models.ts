@@ -25,7 +25,8 @@ export interface ApiModel {
   noImageInput?: boolean;
   /**
    * The `reasoning_effort` values the API accepts for this model: "none" turns thinking off, and any
-   * other value is rejected with 400. 'on-off' = no levels: "none" turns thinking off, leaving it out turns it on.
+   * other value is rejected with 400. 'on-off' = no levels: "none" turns thinking off; "low", "medium", "high"
+   * or leaving it out turn it on.
    * null = the model does not think (left out of the thinking table).
    */
   reasoningEfforts: string[] | 'on-off' | null;
@@ -71,7 +72,8 @@ const baseModels: ApiModel[] = [
   {
     id: 'BgGPT-4-G4-31B',
     noImageInput: true,
-    // Gemma 4 thinks or does not, with no levels: "none" turns thinking off, leaving reasoning_effort out turns it on.
+    // Gemma 4 thinks or does not, with no levels: "none" turns thinking off; "low", "medium", "high" or leaving
+    // reasoning_effort out all turn it on.
     reasoningEfforts: 'on-off',
     maxModelLen: 32768, // 32k tokens; BgGPT-4-G4-31B-long takes 128k
     summary: {
