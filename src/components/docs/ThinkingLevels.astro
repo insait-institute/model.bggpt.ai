@@ -16,13 +16,15 @@ const t = {
     caption: 'reasoning_effort values per model',
     model: 'Model',
     values: 'Accepted values',
-    noThinking: 'Does not think; reasoning_effort has no effect.',
+    off: 'thinking off',
+    on: 'leave reasoning_effort out: thinking on',
   },
   bg: {
     caption: 'Стойности на reasoning_effort според модела',
     model: 'Модел',
     values: 'Приемани стойности',
-    noThinking: 'Не разсъждава; reasoning_effort няма ефект.',
+    off: 'без разсъждение',
+    on: 'без reasoning_effort: с разсъждение',
   },
 }[lang];
 
@@ -41,20 +43,24 @@ const code = 'font-mono text-[12px] text-ink-2';
     </thead>
     <tbody>
       {
-        apiModels.map((m) => (
-          <tr class="border-b border-line last:border-b-0">
-            <td class={`${cell} pl-0`}>
-              <code class={code}>{m.id}</code>
-            </td>
-            <td class={`${cell} pr-0`}>
-              {m.reasoningEfforts ? (
-                <code class={code}>{m.reasoningEfforts.map((v) => `"${v}"`).join(', ')}</code>
-              ) : (
-                t.noThinking
-              )}
-            </td>
-          </tr>
-        ))
+        apiModels
+          .filter((m) => m.reasoningEfforts)
+          .map((m) => (
+            <tr class="border-b border-line last:border-b-0">
+              <td class={`${cell} pl-0`}>
+                <code class={code}>{m.id}</code>
+              </td>
+              <td class={`${cell} pr-0`}>
+                {m.reasoningEfforts === 'on-off' ? (
+                  <>
+                    <code class={code}>"none"</code> – {t.off}; {t.on}
+                  </>
+                ) : (
+                  <code class={code}>{(m.reasoningEfforts as string[]).map((v) => `"${v}"`).join(', ')}</code>
+                )}
+              </td>
+            </tr>
+          ))
       }
     </tbody>
   </table>

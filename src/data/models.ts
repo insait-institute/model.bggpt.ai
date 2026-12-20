@@ -25,9 +25,10 @@ export interface ApiModel {
   noImageInput?: boolean;
   /**
    * The `reasoning_effort` values the API accepts for this model: "none" turns thinking off, and any
-   * other value is rejected with 400. null = the model does not think and ignores reasoning_effort.
+   * other value is rejected with 400. 'on-off' = no levels: "none" turns thinking off, leaving it out turns it on.
+   * null = the model does not think (left out of the thinking table).
    */
-  reasoningEfforts: string[] | null;
+  reasoningEfforts: string[] | 'on-off' | null;
   /** Context length, as `max_model_len` in /v1/models. */
   maxModelLen: number;
   /** A sentence on what the model is good at, shown in the model list. */
@@ -70,8 +71,8 @@ const baseModels: ApiModel[] = [
   {
     id: 'BgGPT-4-G4-31B',
     noImageInput: true,
-    // Checked against the live API on 20 December 2026; the -long variant accepts the same.
-    reasoningEfforts: ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'],
+    // Gemma 4 thinks or does not, with no levels: "none" turns thinking off, leaving reasoning_effort out turns it on.
+    reasoningEfforts: 'on-off',
     maxModelLen: 32768, // 32k tokens; BgGPT-4-G4-31B-long takes 128k
     summary: {
       en: 'A strong agentic model adapted to the Bulgarian context, very good at information analysis and working with external tools. Very well suited to writing and editing Bulgarian text.',
