@@ -36,18 +36,6 @@ export interface ApiModel {
 
 export const apiModels: ApiModel[] = [
   {
-    id: 'BgGPT-4-G4-31B',
-    base: { en: 'BgGPT 4, based on Gemma 4 31B', bg: 'BgGPT 4, базиран на Gemma 4 31B' },
-    maxModelLen: 131072, // 128k tokens
-    watermark: {
-      // From the temperature × thinking study of gemma-4-31B-it-bg-GRPO-langfix-v2.
-      everyday: { temperature: 0.6, thinking: 'off' },
-      creative: { temperature: 0.6, thinking: 'on' },
-      reasoning: { temperature: 1.0, thinking: 'on' },
-      since: { en: '21 December 2026', bg: '21 декември 2026 г.' },
-    },
-  },
-  {
     id: 'BgGPT-4-Q3.8-27B',
     base: { en: 'BgGPT 4, based on Qwen 3.8 27B', bg: 'BgGPT 4, базиран на Qwen 3.8 27B' },
     maxModelLen: 131072, // 128k tokens
@@ -56,6 +44,18 @@ export const apiModels: ApiModel[] = [
       everyday: { temperature: 0.8, thinking: 'off' },
       creative: { temperature: 0.6, thinking: 'off' },
       reasoning: { temperature: 0.8, thinking: 'xhigh' },
+      since: { en: '21 December 2026', bg: '21 декември 2026 г.' },
+    },
+  },
+  {
+    id: 'BgGPT-4-G4-31B',
+    base: { en: 'BgGPT 4, based on Gemma 4 31B', bg: 'BgGPT 4, базиран на Gemma 4 31B' },
+    maxModelLen: 131072, // 128k tokens
+    watermark: {
+      // From the temperature × thinking study of gemma-4-31B-it-bg-GRPO-langfix-v2.
+      everyday: { temperature: 0.6, thinking: 'off' },
+      creative: { temperature: 0.6, thinking: 'on' },
+      reasoning: { temperature: 1.0, thinking: 'on' },
       since: { en: '21 December 2026', bg: '21 декември 2026 г.' },
     },
   },

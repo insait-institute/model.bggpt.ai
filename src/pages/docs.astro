@@ -11,6 +11,8 @@ const metadata = {
 
 const apiServer = 'https://api.bggpt.ai';
 const apiModel = DEFAULT_MODEL.id;
+// The examples use the default model's recommended everyday temperature (keeps the watermark effective).
+const apiTemperature = DEFAULT_MODEL.watermark.everyday.temperature;
 
 const copy = {
   en: { copyLabel: 'Copy', copiedLabel: 'Copied!' },
@@ -106,7 +108,7 @@ response = client.chat.completions.create(
         {"role": "user", "content": "Кога е основан Софийският университет?"}
     ],
     max_tokens=16384,
-    temperature=0.6,
+    temperature=${apiTemperature},
 )
 print(response.choices[0].message.content)`;
 
@@ -119,7 +121,7 @@ const chatCurl = `curl -X POST ${apiServer}/v1/chat/completions \\
       {"role": "user", "content": "Кога е основан Софийският университет?"}
     ],
     "max_tokens": 16384,
-    "temperature": 0.6
+    "temperature": ${apiTemperature}
   }'`;
 
 const chatTabs = (systemPrompt: string) => [
@@ -350,7 +352,7 @@ const proseClasses =
               <div class={proseClasses}>
                 <h2 id="getting-started">Getting Started</h2>
                 <p>
-                  The BgGPT API is fully compatible with the <strong>OpenAI SDK</strong>. Any library or tool that
+                  The BgGPT API is compatible with the <strong>OpenAI SDK</strong>. Any library or tool that
                   supports the OpenAI Chat Completions API works with BgGPT.
                 </p>
                 <p>
@@ -484,7 +486,7 @@ const proseClasses =
               <div class={proseClasses}>
                 <h2 id="getting-started-bg">Начало</h2>
                 <p>
-                  BgGPT API е напълно съвместим с <strong>OpenAI SDK</strong>. Всяка библиотека или инструмент,
+                  BgGPT API е съвместим с <strong>OpenAI SDK</strong>. Всяка библиотека или инструмент,
                   поддържащ OpenAI Chat Completions API, работи с BgGPT.
                 </p>
                 <p>
@@ -594,7 +596,7 @@ const proseClasses =
                 <h2 id="notes-bg">Бележки</h2>
                 <ul>
                   <li>
-                    API-то е напълно съвместимо с OpenAI. Всяко SDK или рамка, поддържаща OpenAI (LangChain, LlamaIndex
+                    API-то е съвместимо с OpenAI. Всяко SDK или рамка, поддържаща OpenAI (LangChain, LlamaIndex
                     и др.), работи с BgGPT като се промени <code>base_url</code> и <code>api_key</code>.
                   </li>
                   <li>
