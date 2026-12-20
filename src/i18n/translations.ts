@@ -53,26 +53,26 @@ export const home = {
       download: 'Download',
     },
     intro: {
-      lead: '<strong>BgGPT</strong> is a series of free, open AI models for the Bulgarian language. Built by <strong>INSAIT</strong> for Bulgarian citizens, businesses and institutions.',
+      lead: '<strong>BgGPT</strong> is a series of free, open-weight AI models for the Bulgarian language. Built by <strong>INSAIT</strong> for Bulgarian citizens, businesses and institutions.',
       impact:
         'BgGPT is already used by government institutions, municipalities and companies in their everyday work. BgGPT is an important step towards Bulgaria’s technological independence in AI – with sovereign models that know Bulgarian and stay under the control of those who use them.',
     },
     pillarsEyebrow: 'The advantages of BgGPT',
     pillars: [
       {
-        icon: 'tabler:bolt',
+        icon: 'lucide:brain',
         title: 'Powerful',
-        text: 'Leading results on tasks related to Bulgaria, on par with or better than models 10–100× larger. They reason directly in Bulgarian, use tools and carry out multi-step tasks, enabling AI agents and the automation of workflows.',
+        text: 'State-of-the-art performance on tasks related to Bulgaria, on par with or better than models that are 10–100× larger. Trained to reason directly in Bulgarian, with tool-use and multi-step task execution capabilities, enabling the development of AI agents and the automation of workflows.',
       },
       {
-        icon: 'tabler:coin',
+        icon: 'lucide:cpu',
         title: 'Cost-efficient',
-        text: 'Leading results with models that run on a single, relatively inexpensive consumer GPU. Low hardware requirements significantly reduce deployment and operating costs and make AI usable at scale.',
+        text: 'State-of-the-art results with models that run on a single consumer-grade GPU. Low hardware requirements significantly reduce deployment and operating costs, making advanced AI economically accessible at scale.',
       },
       {
-        icon: 'tabler:shield-lock',
+        icon: 'lucide:shield-check',
         title: 'Sovereign',
-        text: 'They run locally, on your own infrastructure, with full control over your data and no dependence on external AI service providers. The free Apache 2.0 license allows using and modifying them, and building your own products and services, without licensing fees.',
+        text: 'Run on-premises, on your own infrastructure, with full control over your data and independently of external AI service providers. Released under the permissive Apache 2.0 license, the models can be freely used and modified to build your own products and services without licensing fees.',
       },
     ],
     api: {
@@ -99,17 +99,17 @@ export const home = {
     pillarsEyebrow: 'Предимствата на BgGPT',
     pillars: [
       {
-        icon: 'tabler:bolt',
+        icon: 'lucide:brain',
         title: 'Мощни',
         text: 'Постигат водещи резултати при задачи, свързани с България, съпоставими с или по-добри от тези на модели, които са 10–100 пъти по-големи. Разсъждават директно на български, използват инструменти и изпълняват многоетапни задачи, позволявайки разработването на AI агенти и автоматизацията на работни процеси.',
       },
       {
-        icon: 'tabler:coin',
+        icon: 'lucide:cpu',
         title: 'Икономични',
         text: 'Постигат водещи резултати с модели, които работят на една сравнително евтина потребителска видеокарта. Ниските хардуерни изисквания значително намаляват разходите за внедряване и експлоатация и позволяват широкомащабно използване на AI.',
       },
       {
-        icon: 'tabler:shield-lock',
+        icon: 'lucide:shield-check',
         title: 'Суверенни',
         text: 'Работят локално, в собствената Ви инфраструктура, с пълен контрол върху данните и без зависимост от външни доставчици на AI услуги. Свободният лиценз Apache 2.0 позволява използване, модифициране и разработване на собствени продукти и услуги без лицензионни такси.',
       },

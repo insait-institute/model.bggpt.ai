@@ -33,6 +33,7 @@ export default defineConfig({
     icon({
       include: {
         tabler: ['*'],
+        lucide: ['brain', 'cpu', 'shield-check'],
         'simple-icons': ['huggingface', 'linkedin', 'facebook'],
         'flat-color-icons': [
           'template',
