@@ -45,15 +45,15 @@ export const footer = {
 // Home page copy. New copy is DRAFT — please review (esp. the impact sentences and the three pillars).
 export const home = {
   en: {
-    title: 'Free, powerful and cost-efficient<br />AI for Bulgaria',
+    title: 'Powerful and cost-efficient<br />AI for Bulgaria',
     announcement: {
-      text: 'A new family of AI models that outperform many larger open models in the Bulgarian context – capable and compact, available through an API and deployable on consumer hardware.',
+      text: 'A new family of agentic AI models that outperform many larger open models in the Bulgarian context – capable and compact, available through an API and deployable on consumer hardware.',
       readMore: 'Read more',
       api: 'Get <span class="text-accent">API</span> Access',
       download: 'Download',
     },
     intro: {
-      lead: '<strong>BgGPT</strong> is a series of open AI models for the Bulgarian language. Built by <strong>INSAIT</strong> for Bulgarian citizens, businesses and institutions.',
+      lead: '<strong>BgGPT</strong> is a series of free, open AI models for the Bulgarian language. Built by <strong>INSAIT</strong> for Bulgarian citizens, businesses and institutions.',
       impact:
         'With over 450,000 downloads so far, BgGPT is already used by government institutions, municipalities and companies in their everyday work. BgGPT is an important step towards Bulgaria’s technological independence in AI – with sovereign models that know Bulgarian and stay under the control of those who use them.',
     },
@@ -62,12 +62,12 @@ export const home = {
       {
         icon: 'tabler:box',
         title: 'Compact',
-        text: 'Run on a single, relatively inexpensive consumer GPU. Deploy them on your own infrastructure, keep full control of your data, and use them freely under Apache 2.0 – commercial use included.',
+        text: 'Powerful and capable, yet compact: highly optimized versions run locally, on your own infrastructure, with full control of your data. Free under Apache 2.0, commercial use included.',
       },
       {
         icon: 'tabler:bulb',
         title: 'Intelligent',
-        text: 'Specialized for Bulgaria – from legislation and law to history, culture and school exams. The highest average score among all evaluated open-weight models on Bulgaria-related tasks.',
+        text: 'Specialized for the Bulgarian context – from legislation and law to history, culture and school exams – while keeping the intelligence and knowledge of the models they build on. The highest average score among all evaluated open-weight models on Bulgaria-related tasks.',
       },
       {
         icon: 'tabler:tool',
@@ -84,15 +84,15 @@ export const home = {
     },
   },
   bg: {
-    title: 'Безплатен, мощен и икономичен<br />изкуствен интелект за България',
+    title: 'Мощен и икономичен<br />изкуствен интелект за България',
     announcement: {
-      text: 'Ново семейство AI модели, които превъзхождат много по-големи отворени модели в българския контекст – способни и компактни, достъпни през API и подходящи за внедряване на потребителски хардуер.',
+      text: 'Ново семейство агентни AI модели, които превъзхождат много по-големи отворени модели в българския контекст – способни и компактни, достъпни през API и подходящи за внедряване на потребителски хардуер.',
       readMore: 'Прочети повече',
       api: 'Заяви <span class="text-accent">API</span> достъп',
       download: 'Изтегли',
     },
     intro: {
-      lead: '<strong>BgGPT</strong> е серия отворени AI модели за български език. Създадени от <strong>INSAIT</strong> за българските граждани, бизнес и институции.',
+      lead: '<strong>BgGPT</strong> е серия безплатни отворени AI модели за български език. Създадени от <strong>INSAIT</strong> за българските граждани, бизнес и институции.',
       impact:
         'С над 450 000 изтегляния досега BgGPT вече се използва от държавни институции, общини и компании в ежедневната им работа. BgGPT е важна стъпка към технологичната независимост на България в областта на изкуствения интелект – със суверенни модели, които знаят български и остават под контрола на организациите, които ги използват.',
     },
@@ -101,12 +101,12 @@ export const home = {
       {
         icon: 'tabler:box',
         title: 'Компактни',
-        text: 'Работят и само с една сравнително евтина потребителска видеокарта. Внедрете ги в собствената си инфраструктура, с пълен контрол върху данните и под свободния лиценз Apache 2.0 – включително за търговски цели.',
+        text: 'Освен мощни и способни, моделите са и компактни – силно оптимизираните им версии работят локално, в собствената Ви инфраструктура, с пълен контрол върху данните. Свободен лиценз Apache 2.0, включително за търговски цели.',
       },
       {
         icon: 'tabler:bulb',
         title: 'Интелигентни',
-        text: 'Специализирани за България – от законодателство и право до история, култура и матури. Най-висок среден резултат сред всички оценени модели с отворени тегла при задачи, свързани с България.',
+        text: 'Специализирани за българския контекст – от законодателство и право до история, култура и матури – като запазват интелигентността и знанията на базовите модели. Най-висок среден резултат сред всички оценени модели с отворени тегла при задачи, свързани с България.',
       },
       {
         icon: 'tabler:tool',
