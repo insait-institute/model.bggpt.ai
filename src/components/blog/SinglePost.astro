@@ -88,11 +88,14 @@ const titleHtml = versionMatch
           )
         }
 
-        <div class="mt-6 text-lg leading-[1.55] text-ink-2 md:text-xl [overflow-wrap:anywhere] [&_a]:font-medium [&_a]:text-ink [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px] hover:[&_a]:decoration-ink" set:html={micromark(post.excerpt || '')} />
+        <div
+          class="mt-6 text-lg leading-[1.55] text-ink-2 md:text-xl [overflow-wrap:anywhere] [&_a]:font-medium [&_a]:text-ink [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px] hover:[&_a]:decoration-ink"
+          set:html={micromark(post.excerpt || '')}
+        />
       </div>
 
       {
-        post.image ? (
+        post.image && post.showImage !== false ? (
           <figure class="mx-auto mt-10 max-w-[960px] rounded-panel border border-line bg-white p-3 md:p-5">
             <Image
               src={post.image}
