@@ -33,6 +33,7 @@ export default defineConfig({
     icon({
       include: {
         tabler: ['*'],
+        lucide: ['brain', 'cpu', 'shield-check'],
         'simple-icons': ['huggingface', 'linkedin', 'facebook'],
         'flat-color-icons': [
           'template',
@@ -77,6 +78,9 @@ export default defineConfig({
   },
 
   markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark-dimmed' },
+    },
     remarkPlugins: [readingTimeRemarkPlugin],
     rehypePlugins: [responsiveTablesRehypePlugin, lazyImagesRehypePlugin],
   },

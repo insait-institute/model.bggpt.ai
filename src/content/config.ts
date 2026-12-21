@@ -56,6 +56,8 @@ const postCollection = defineCollection({
     title: z.string(),
     excerpt: z.string().optional(),
     image: z.string().optional(),
+    /** false = the image is only the post's card and link preview, not shown at the top of the post. */
+    showImage: z.boolean().optional(),
 
     category: z.string().optional(),
     tags: z.array(z.string()).optional(),

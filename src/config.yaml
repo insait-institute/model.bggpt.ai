@@ -15,10 +15,6 @@ metadata:
     follow: true
   openGraph:
     site_name: BgGPT
-    images:
-      - url: '~/assets/images/default.png'
-        width: 1920
-        height: 1080
     type: website
   twitter:
     cardType: summary_large_image
@@ -39,7 +35,8 @@ apps:
         index: true
 
     list:
-      isEnabled: true
+      # The blog list is src/pages/blog.astro (not the paginated AstroWind list).
+      isEnabled: false
       pathname: 'blog'
       robots:
         index: true

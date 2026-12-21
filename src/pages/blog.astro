@@ -1,0 +1,32 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import BlogList from '~/components/blog/List.astro';
+
+import { fetchPosts } from '~/utils/blog';
+
+const metadata = {
+  title: 'Blog',
+};
+
+const posts = { en: await fetchPosts('en'), bg: await fetchPosts('bg') };
+
+const langs = ['en', 'bg'] as const;
+const langAttrs = (lang: 'en' | 'bg') =>
+  lang === 'en' ? { 'data-lang-en': true, style: 'display:none' } : { 'data-lang-bg': true };
+---
+
+<Layout metadata={metadata}>
+  <section class="not-prose mx-auto max-w-site px-4 pb-24 pt-14 md:px-6">
+    <h1 class="text-[36px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+      <span data-lang-en style="display:none">Blog</span>
+      <span data-lang-bg>Блог</span>
+    </h1>
+    {
+      langs.map((lang) => (
+        <div class="mt-10" {...langAttrs(lang)}>
+          <BlogList posts={posts[lang]} />
+        </div>
+      ))
+    }
+  </section>
+</Layout>

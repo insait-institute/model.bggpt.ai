@@ -1,11 +1,15 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import Button from '~/components/ui/Button.astro';
 import Image from '~/components/common/Image.astro';
-import { hero } from '~/i18n/translations';
+import { home } from '~/i18n/translations';
+import { MODELS_POST_HREF } from '~/data/models';
+import logoBright from '~/assets/images/logo-plain-bright.svg';
+import logoDark from '~/assets/images/logo-plain-dark.svg';
 
-const huggingFaceHref =
-  'https://huggingface.co/collections/INSAIT-Institute/bggpt-gemma-3';
+const apiRequestHref = 'https://bggpt.ai/contact?upgrade=true';
+const huggingFaceHref = 'https://huggingface.co/collections/INSAIT-Institute/bggpt-4';
+const downloadHref = huggingFaceHref;
 
 const appStoreImg = '~/assets/images/app-store.png';
 const appStoreHref = 'https://apps.apple.com/us/app/bggpt/id6759053181';
@@ -17,73 +21,131 @@ const metadata = {
   title: 'BgGPT',
   ignoreTitleTemplate: true,
 };
+
+const langs = ['en', 'bg'] as const;
+const langAttrs = (lang: 'en' | 'bg') =>
+  lang === 'en' ? { 'data-lang-en': true, style: 'display:none' } : { 'data-lang-bg': true };
+
+// One spacing rhythm for the page: 64px between components, 24px between a block and its actions or
+// its content. Panels share one radius (rounded-panel); every call to action is the same pill.
+const gap = 'mt-16';
+const pill =
+  'inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border bg-surface px-5 text-[15px] font-medium transition-colors';
+const pillNeutral = `${pill} border-ink/30 text-ink hover:border-ink/50 hover:bg-selected`;
+// The API pill: white with a red border; the word "API" in it is already marked red in the copy.
+const pillApi = `${pill} border-accent text-ink hover:bg-accent/5`;
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero -->
-  <section class="relative not-prose">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="pt-12 md:pt-20">
-        <div class="text-center max-w-5xl mx-auto">
-          <h1 class="text-4xl md:text-5xl font-bold leading-tight tracking-tighter mb-4 font-heading dark:text-gray-200">
-            <span data-lang-en style="display:none" set:html={hero.en.title} />
-            <span data-lang-bg set:html={hero.bg.title} />
-          </h1>
-          <p class="text-xl text-muted mb-8 max-w-3xl mx-auto">
-            <span data-lang-en style="display:none" set:html={hero.en.subtitle} />
-            <span data-lang-bg set:html={hero.bg.subtitle} />
-          </p>
-          <div data-lang-en style="display:none">
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-              <Button variant="primary" text="Try BgGPT Chat" href="https://bggpt.ai" icon="tabler:message-chatbot" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-              <Button variant="secondary" text={hero.en.cta} href="https://bggpt.ai/contact?upgrade=true" icon="tabler:api" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-              <Button variant="secondary" text={hero.en.ctaSecondary} href={huggingFaceHref} icon="tabler:download" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
+  <section class="not-prose flex flex-col items-center px-4 pb-24 pt-12 text-center sm:px-6 md:pt-16">
+    <!-- 1. Logo, title, lead -->
+    <div class="flex items-end" role="img" aria-label="BgGPT 4">
+      <img src={logoBright.src} alt="" class="h-16 w-auto md:h-20 dark:hidden" />
+      <img src={logoDark.src} alt="" class="hidden h-16 w-auto md:h-20 dark:block" />
+      <!-- The 4 sits on the wordmark's baseline with a soft pulsing halo. -->
+      <span
+        class="-ml-0.5 mb-[15px] inline-block text-[32px] font-bold leading-none text-brand motion-safe:animate-glow md:mb-[18px] md:text-[40px]"
+        aria-hidden="true">4</span
+      >
+    </div>
+
+    <h1
+      class="mt-8 max-w-[820px] text-[clamp(32px,4.4vw,52px)] font-semibold leading-tight tracking-[-0.025em] text-ink"
+    >
+      <span data-lang-en style="display:none" set:html={home.en.title} />
+      <span data-lang-bg set:html={home.bg.title} />
+    </h1>
+
+    {
+      langs.map((lang) => {
+        const t = home[lang];
+        return (
+          <div class="flex w-full flex-col items-center" {...langAttrs(lang)}>
+            <p
+              class="mt-6 max-w-[760px] text-[22px] leading-relaxed text-ink-2 md:text-2xl [&_strong]:font-semibold [&_strong]:text-ink"
+              set:html={t.intro.lead}
+            />
+
+            {/* 2. BgGPT 4 announcement: a compact tile in INSAIT's dark grey (#232323), its actions just below. Inverted in dark mode: a light tile on the dark page. */}
+            <div class={`${gap} flex w-full max-w-[880px] flex-col items-center`}>
+              <div class="flex w-full flex-col items-center rounded-panel bg-[#232323] px-6 py-4 text-white md:py-5 dark:bg-[#F1EDE8] dark:text-[#29231F]">
+                <h2 class="text-[clamp(30px,3.6vw,44px)] font-semibold leading-tight tracking-[-0.025em]">
+                  BgGPT <span class="text-brand">4</span> {lang === 'en' ? 'is here' : 'е тук'}
+                </h2>
+                <p class="mt-2 max-w-[780px] text-[17px] leading-relaxed text-white/85 md:text-[19px] dark:text-[#29231F]/80">
+                  {t.announcement.text}
+                </p>
+              </div>
+              <div class="mt-6 flex flex-col items-center gap-2.5 sm:flex-row">
+                <a href={MODELS_POST_HREF[lang]} class={pillNeutral}>
+                  {t.announcement.readMore}
+                </a>
+                <a
+                  href={apiRequestHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={pillApi}
+                  set:html={t.announcement.api}
+                />
+                <a href={downloadHref} target="_blank" rel="noopener noreferrer" class={pillNeutral}>
+                  {t.announcement.download}
+                </a>
+              </div>
             </div>
-            <div class="mt-3 text-center">
-              <a href="/docs" class="text-sm text-muted hover:text-primary transition-colors">
-                Already have an API key? See documentation →
-              </a>
+
+            {/* 3. Impact */}
+            <p class={`${gap} max-w-[760px] text-lg leading-relaxed text-ink-2 md:text-xl`}>{t.intro.impact}</p>
+
+            {/* 4. Three pillars */}
+            <div class={`${gap} w-full max-w-site`}>
+              <div class="eyebrow">{t.pillarsEyebrow}</div>
+              <div class="mt-6 grid gap-4 text-left md:grid-cols-3">
+                {t.pillars.map((p) => (
+                  <div class="relative flex flex-col overflow-hidden rounded-panel border border-accent/15 bg-surface bg-gradient-to-b from-accent/[0.06] to-accent/[0.015] p-7 shadow-sm">
+                    <div class="absolute inset-x-0 top-0 h-1 bg-accent" aria-hidden="true" />
+                    <Icon name={p.icon} class="h-9 w-9 text-ink" aria-hidden="true" />
+                    <h2 class="mt-4 text-2xl font-semibold tracking-[-0.015em] text-ink">{p.title}</h2>
+                    <p class="mt-3 text-base leading-relaxed text-ink-2 md:text-[17px]">{p.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 5. API */}
+            <div class={`${gap} flex max-w-[760px] flex-col items-center`}>
+              <h2 class="text-[clamp(24px,3vw,32px)] font-semibold leading-tight tracking-[-0.02em] text-ink">
+                {t.api.title}
+              </h2>
+              <p class="mt-4 text-xl leading-relaxed text-ink-2">{t.api.text}</p>
+              <a
+                href={apiRequestHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`mt-6 ${pillApi}`}
+                set:html={t.api.request}
+              />
             </div>
           </div>
-          <div data-lang-bg>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-              <Button variant="primary" text="Чат с BgGPT" href="https://bggpt.ai" icon="tabler:message-chatbot" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-              <Button variant="secondary" text={hero.bg.cta} href="https://bggpt.ai/contact?upgrade=true" icon="tabler:api" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-              <Button variant="secondary" text={hero.bg.ctaSecondary} href={huggingFaceHref} icon="tabler:download" target="_blank" class="w-full sm:w-auto flex-shrink-0 whitespace-nowrap" />
-            </div>
-            <div class="mt-3 text-center">
-              <a href="/docs" class="text-sm text-muted hover:text-primary transition-colors">
-                Вече имате API ключ? Вижте документацията →
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+        );
+      })
+    }
+
+    <!-- 6. Mobile app -->
+    <div class={`${gap} flex w-full max-w-[560px] items-center gap-4`}>
+      <div class="h-px flex-1 bg-line"></div>
+      <span class="eyebrow whitespace-nowrap" data-lang-en style="display:none">Mobile app</span>
+      <span class="eyebrow whitespace-nowrap" data-lang-bg>Мобилно приложение</span>
+      <div class="h-px flex-1 bg-line"></div>
+    </div>
+    <p class="mt-4 text-base text-ink-2" data-lang-en style="display:none">Download our free app for iOS and Android</p>
+    <p class="mt-4 text-base text-ink-2" data-lang-bg>Изтеглете безплатното приложение на BgGPT за iOS и Android</p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <a href={googlePlayHref} target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">
+        <Image src={googlePlayImg} alt="Get it on Google Play" width={324} class="h-12 w-auto" />
+      </a>
+      <a href={appStoreHref} target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">
+        <Image src={appStoreImg} alt="Download on the App Store" width={324} class="h-12 w-auto" />
+      </a>
     </div>
   </section>
-
-  <!-- Mobile App -->
-  <div class="text-center max-w-5xl mx-auto px-4 sm:px-6 mt-8 pb-6">
-    <div class="flex items-center gap-4 max-w-md mx-auto mb-4">
-      <div class="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
-      <span class="text-sm text-primary font-semibold uppercase tracking-wider whitespace-nowrap" data-lang-en style="display:none">Mobile app</span>
-      <span class="text-sm text-primary font-semibold uppercase tracking-wider whitespace-nowrap" data-lang-bg>Мобилно приложение</span>
-      <div class="flex-1 h-px bg-gray-300 dark:bg-gray-600"></div>
-    </div>
-    <p class="text-xl text-muted mb-5 max-w-3xl mx-auto" data-lang-en style="display:none">
-      Download our free app for iOS and Android
-    </p>
-    <p class="text-xl text-muted mb-5 max-w-3xl mx-auto" data-lang-bg>
-      Изтеглете безплатното приложение на BgGPT за iOS и Android
-    </p>
-    <div class="flex justify-center items-center gap-4">
-      <a href={googlePlayHref} target="_blank" rel="noopener noreferrer" class="transition hover:opacity-80">
-        <Image src={googlePlayImg} alt="Get it on Google Play" width={180} />
-      </a>
-      <a href={appStoreHref} target="_blank" rel="noopener noreferrer" class="transition hover:opacity-80">
-        <Image src={appStoreImg} alt="Download on the App Store" width={180} />
-      </a>
-    </div>
-  </div>
-
 </Layout>

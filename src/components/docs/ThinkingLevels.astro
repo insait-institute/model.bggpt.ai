@@ -1,0 +1,73 @@
+---
+/**
+ * The Thinking section's table in /docs: which `reasoning_effort` values each model accepts.
+ * Edit the values in src/data/models.ts (reasoningEfforts).
+ */
+import { apiModels } from '~/data/models';
+
+export interface Props {
+  lang: 'en' | 'bg';
+}
+
+const { lang } = Astro.props;
+
+const t = {
+  en: {
+    caption: 'reasoning_effort values per model',
+    model: 'Model',
+    values: 'Accepted values',
+    off: 'thinking off',
+    on: 'thinking on',
+    omitted: 'leaving it out',
+    or: 'or',
+  },
+  bg: {
+    caption: 'Стойности на reasoning_effort според модела',
+    model: 'Модел',
+    values: 'Приемани стойности',
+    off: 'без разсъждение',
+    on: 'с разсъждение',
+    omitted: 'без да се задава',
+    or: 'или',
+  },
+}[lang];
+
+const cell = 'px-3 py-2 align-top';
+const code = 'font-mono text-[12px] text-ink-2';
+---
+
+<div class="not-prose my-4 overflow-x-auto">
+  <table class="w-full min-w-[520px] text-left text-[13px] text-ink-2">
+    <caption class="caption-top pb-2 text-left text-[13px] font-medium text-muted">{t.caption}</caption>
+    <thead class="text-muted">
+      <tr class="border-b border-line">
+        <th class={`${cell} pl-0 font-normal`}>{t.model}</th>
+        <th class={`${cell} pr-0 font-normal`}>{t.values}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        apiModels
+          .filter((m) => m.reasoningEfforts)
+          .map((m) => (
+            <tr class="border-b border-line last:border-b-0">
+              <td class={`${cell} pl-0`}>
+                <code class={code}>{m.id}</code>
+              </td>
+              <td class={`${cell} pr-0`}>
+                {m.reasoningEfforts === 'on-off' ? (
+                  <>
+                    <code class={code}>"none"</code> – {t.off}; <code class={code}>"low"</code>,{' '}
+                    <code class={code}>"medium"</code>, <code class={code}>"high"</code>
+                    {` ${t.or} ${t.omitted} – ${t.on}`}
+                  </>
+                ) : (
+                  <code class={code}>{(m.reasoningEfforts as string[]).map((v) => `"${v}"`).join(', ')}</code>
+                )}
+              </td>
+            </tr>
+          ))
+      }
+    </tbody>
+  </table>
+</div>

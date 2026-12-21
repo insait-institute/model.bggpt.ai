@@ -22,6 +22,8 @@ export interface Post {
   excerpt?: string;
   /**  */
   image?: ImageMetadata | string;
+  /** false = the image is only the card and link preview, not shown at the top of the post. */
+  showImage?: boolean;
 
   /**  */
   category?: Taxonomy;

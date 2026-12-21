@@ -1,178 +1,71 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import Headline from '~/components/ui/Headline.astro';
 import LinkCard from '~/components/ui/LinkCard.astro';
+import NewsGrid from '~/components/news/NewsGrid.astro';
 
-import imgRitranslation from '~/assets/images/research/ritranslation.png';
-import imgCatastrophicForgetting from '~/assets/images/research/arxiv-catastrophic-forgetting.png';
-import imgBggpt from '~/assets/images/research/arxiv-bggpt.png';
-
-import imgDeepMind from '~/assets/images/news/deepmind-gemmaverse.png';
-import imgGoogleDevBlog from '~/assets/images/news/google-devblog-gemma.png';
-import imgCosmosThrace from '~/assets/images/news/cosmosthrace-bggpt.webp';
+import { papers } from '~/data/papers';
 
 const metadata = {
-  title: 'Research',
+  title: 'About the Models',
 };
 
-const researchEn = [
-  {
-    title: 'Mitigating Catastrophic Forgetting in Language Transfer via Model Merging',
-    description:
-      'Proposes Branch-and-Merge (BaM), a technique that iteratively merges multiple models fine-tuned on subsets of training data to prevent catastrophic forgetting when adapting LLMs to new languages.',
-    href: 'https://arxiv.org/abs/2407.08699',
-    image: imgCatastrophicForgetting,
-    source: 'ACL',
-  },
-  {
-    title: 'Recovered in Translation: Efficient Pipeline for Automated Translation of Benchmarks and Datasets',
-    description:
-      'A fully automated framework for scalable, high-quality translation of datasets and benchmarks into 8 Eastern/Southern European languages using test-time compute scaling strategies.',
-    href: 'https://ritranslation.insait.ai/',
-    image: imgRitranslation,
-    source: 'ACL',
-  },
-  {
-    title: 'BgGPT 1.0: Extending English-Centric LLMs to Other Languages',
-    description:
-      'Bulgarian-optimized versions of Google\'s Gemma-2 models, continually pretrained on over 100 billion tokens of Bulgarian and English text using Branch-and-Merge techniques.',
-    href: 'https://arxiv.org/abs/2412.10893',
-    image: imgBggpt,
-    source: 'arXiv',
-  },
+const sections = [
+  { id: 'papers', en: 'Research Publications', bg: 'Научни публикации' },
+  { id: 'articles', en: 'Articles & Features', bg: 'Статии и разработки' },
 ];
 
-const researchBg = [
-  {
-    title: 'Mitigating Catastrophic Forgetting in Language Transfer via Model Merging',
-    description:
-      'Представя Branch-and-Merge (BaM), техника за итеративно сливане на множество модели, фино настроени върху подмножества от тренировъчни данни, за предотвратяване на катастрофално забравяне при адаптиране на LLM към нови езици.',
-    href: 'https://arxiv.org/abs/2407.08699',
-    image: imgCatastrophicForgetting,
-    source: 'ACL',
-  },
-  {
-    title: 'Recovered in Translation: Efficient Pipeline for Automated Translation of Benchmarks and Datasets',
-    description:
-      'Напълно автоматизирана рамка за мащабируем, висококачествен превод на набори от данни и бенчмаркове на 8 източно/южноевропейски езика чрез стратегии за мащабиране на изчисленията по време на извод.',
-    href: 'https://ritranslation.insait.ai/',
-    image: imgRitranslation,
-    source: 'ACL',
-  },
-  {
-    title: 'BgGPT 1.0: Extending English-Centric LLMs to Other Languages',
-    description:
-      'Оптимизирани за български версии на моделите Gemma-2 на Google, с продължително предобучение върху над 100 милиарда токена на български и английски текст чрез техниките Branch-and-Merge.',
-    href: 'https://arxiv.org/abs/2412.10893',
-    image: imgBggpt,
-    source: 'arXiv',
-  },
-];
+const langs = ['en', 'bg'] as const;
+const langAttrs = (lang: 'en' | 'bg') =>
+  lang === 'en' ? { 'data-lang-en': true, style: 'display:none' } : { 'data-lang-bg': true };
 
-const newsEn = [
-  {
-    title: 'Robust Automatic Bulgarian Speech Recognition with INSAIT\'s BgGPT',
-    description:
-      'Cosmosthrace showcases how INSAIT\'s BgGPT powers robust automatic Bulgarian speech recognition, addressing limitations of default transcription models for Bulgarian.',
-    href: 'https://cosmosthrace.com/resources/company-news/robust-automatic-bulgarian-speech-recognition-with-insaits-bggpt',
-    image: imgCosmosThrace,
-    source: 'Cosmos Thrace',
-  },
-  {
-    title: 'Beyond English: How Gemma Open Models Are Bridging the Language Gap',
-    description:
-      'Google Developers Blog post featuring BgGPT as an example of how Gemma open models are being used to build more inclusive LLMs that bridge the language gap.',
-    href: 'https://developers.googleblog.com/en/building-more-inclusive-llms-using-gemma-open-models/',
-    image: imgGoogleDevBlog,
-    source: 'Google Developers Blog',
-  },
-  {
-    title: 'INSAIT Creates Leading Bulgarian-First LLM with Gemma 2',
-    description:
-      'BgGPT featured in the official Google DeepMind GemmaVerse as a leading Bulgarian-first LLM built on Gemma 2, outperforming larger models in Bulgarian tasks.',
-    href: 'https://deepmind.google/models/gemma/gemmaverse/insait/',
-    image: imgDeepMind,
-    source: 'Google DeepMind',
-  },
-];
-
-const newsBg = [
-  {
-    title: 'Надеждно автоматично разпознаване на българска реч с BgGPT на INSAIT',
-    description:
-      'Cosmosthrace демонстрира как BgGPT на INSAIT задвижва надеждно автоматично разпознаване на българска реч, преодолявайки ограниченията на стандартните модели за транскрипция.',
-    href: 'https://cosmosthrace.com/resources/company-news/robust-automatic-bulgarian-speech-recognition-with-insaits-bggpt',
-    image: imgCosmosThrace,
-    source: 'Cosmos Thrace',
-  },
-  {
-    title: 'Отвъд английския: Как отворените модели Gemma преодоляват езиковата бариера',
-    description:
-      'Публикация в блога на Google за разработчици, представяща BgGPT като пример за това как отворените модели Gemma се използват за изграждане на по-приобщаващи LLM.',
-    href: 'https://developers.googleblog.com/en/building-more-inclusive-llms-using-gemma-open-models/',
-    image: imgGoogleDevBlog,
-    source: 'Google Developers Blog',
-  },
-  {
-    title: 'INSAIT създава водещ LLM за български с Gemma 2',
-    description:
-      'BgGPT е представен в официалния GemmaVerse на Google DeepMind като водещ LLM за български, надминаващ по-големи модели в задачи на български.',
-    href: 'https://deepmind.google/models/gemma/gemmaverse/insait/',
-    image: imgDeepMind,
-    source: 'Google DeepMind',
-  },
-];
+const gridClass = 'mt-6 grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))]';
+const h2Class = 'scroll-mt-24 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-ink';
+const sectionClass = 'mt-[72px] border-t border-line pt-10';
 ---
 
 <Layout metadata={metadata}>
-  <!-- Research papers -->
-  <WidgetWrapper containerClass="max-w-7xl mx-auto">
-    <div data-lang-en style="display:none">
-      <Headline
-        tagline="About the Models"
-        title="Research Publications"
-      />
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {researchEn.map((item) => (
-          <LinkCard {...item} />
-        ))}
-      </div>
-    </div>
-    <div data-lang-bg>
-      <Headline
-        tagline="Повече за моделите"
-        title="Научни публикации"
-      />
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {researchBg.map((item) => (
-          <LinkCard {...item} />
-        ))}
-      </div>
-    </div>
-  </WidgetWrapper>
+  <section class="not-prose mx-auto max-w-site px-4 pb-24 pt-14 md:px-6">
+    <h1 class="text-[36px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+      <span data-lang-en style="display:none">About the Models</span>
+      <span data-lang-bg>Повече за моделите</span>
+    </h1>
+    <nav class="mt-5 flex flex-wrap gap-2">
+      {
+        sections.map((s) => (
+          <a href={`#${s.id}`} class="pill h-8 px-3 text-[13px] transition-colors hover:bg-ink/5 hover:text-ink">
+            <span data-lang-en style="display:none">
+              {s.en}
+            </span>
+            <span data-lang-bg>{s.bg}</span>
+          </a>
+        ))
+      }
+    </nav>
 
-  <!-- News / media -->
-  <WidgetWrapper containerClass="max-w-7xl mx-auto">
-    <div data-lang-en style="display:none">
-      <Headline
-        title='Articles & Features'
-      />
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {newsEn.map((item) => (
-          <LinkCard {...item} />
-        ))}
-      </div>
+    <!-- Scientific papers -->
+    <div class="mt-10">
+      <h2 id="papers" class={h2Class}>
+        <span data-lang-en style="display:none">{sections[0].en}</span>
+        <span data-lang-bg>{sections[0].bg}</span>
+      </h2>
+      {
+        langs.map((lang) => (
+          <div class={gridClass} {...langAttrs(lang)}>
+            {papers.map((item) => (
+              <LinkCard {...item[lang]} />
+            ))}
+          </div>
+        ))
+      }
     </div>
-    <div data-lang-bg>
-      <Headline
-        title="Статии и разработки"
-      />
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {newsBg.map((item) => (
-          <LinkCard {...item} />
-        ))}
-      </div>
+
+    <!-- Technical articles -->
+    <div class={sectionClass}>
+      <h2 id="articles" class={h2Class}>
+        <span data-lang-en style="display:none">{sections[1].en}</span>
+        <span data-lang-bg>{sections[1].bg}</span>
+      </h2>
+      <NewsGrid technical class="mt-6" />
     </div>
-  </WidgetWrapper>
+  </section>
 </Layout>

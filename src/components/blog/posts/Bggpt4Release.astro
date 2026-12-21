@@ -1,0 +1,54 @@
+---
+/**
+ * The body of the BgGPT 4 release post, as written in its source documents: inline SVG charts, KaTeX maths and
+ * wide tables, which Markdown cannot hold. The MDX posts (src/data/post/bggpt-4-release-en.mdx and -bg.mdx)
+ * carry the title, excerpt and metadata and render this component with their language.
+ */
+import 'katex/dist/katex.min.css';
+import '~/assets/styles/bggpt4-post.css';
+import en from './bggpt-4-release-en.html?raw';
+import bg from './bggpt-4-release-bg.html?raw';
+
+export interface Props {
+  lang: 'en' | 'bg';
+}
+
+const body = { en, bg }[Astro.props.lang];
+---
+
+<div class="bggpt4-post" set:html={body} />
+
+<script>
+  // Collapsible model groups in the two results tables, from the source document.
+  (function () {
+    function init() {
+      var rows = document.querySelectorAll('#table-overall tbody tr.grp, #table-english tbody tr.grp');
+      rows.forEach(function (g) {
+        var span = g.querySelector('th span');
+        if (!span) return;
+        var th = g.querySelector('th'),
+          td1 = th.nextElementSibling;
+        if (td1 && td1.tagName === 'TD') {
+          td1.remove();
+          th.colSpan = 2;
+        }
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'grp-toggle';
+        b.setAttribute('aria-expanded', 'true');
+        b.textContent = span.textContent;
+        span.textContent = '';
+        span.appendChild(b);
+        b.addEventListener('click', function () {
+          var open = b.getAttribute('aria-expanded') === 'true';
+          b.setAttribute('aria-expanded', open ? 'false' : 'true');
+          for (var r = g.nextElementSibling; r && !r.classList.contains('grp'); r = r.nextElementSibling) {
+            r.hidden = open;
+          }
+        });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>

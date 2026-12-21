@@ -1,0 +1,65 @@
+---
+import { Code } from 'astro:components';
+import { Icon } from 'astro-icon/components';
+
+interface Tab {
+  label: string;
+  code: string;
+  lang: 'python' | 'bash' | 'json';
+}
+
+export interface Props {
+  tabs: Array<Tab>;
+  copyLabel: string;
+  copiedLabel: string;
+}
+
+const { tabs, copyLabel, copiedLabel } = Astro.props;
+const isTabbed = tabs.length > 1;
+---
+
+<div class="not-prose my-3.5 overflow-hidden rounded-xl border border-line bg-app" data-code-block>
+  <div class="flex h-10 items-center justify-between border-b border-line pl-1.5 pr-2">
+    {
+      isTabbed ? (
+        <div role="tablist" class="flex gap-0.5">
+          {tabs.map((tab, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-code-tab={i}
+              class="h-7 rounded-md px-2.5 text-[13px] text-muted transition-colors hover:text-ink aria-selected:bg-selected aria-selected:font-medium aria-selected:text-ink"
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <span class="pl-2 text-xs font-medium text-muted">{tabs[0].label}</span>
+      )
+    }
+    <button
+      type="button"
+      class="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[13px] text-ink-2 transition-colors hover:bg-selected hover:text-ink"
+      data-code-copy
+      data-label-copy={copyLabel}
+      data-label-done={copiedLabel}
+    >
+      <Icon name="tabler:copy" class="h-3.5 w-3.5" />
+      <span data-code-copy-label>{copyLabel}</span>
+    </button>
+  </div>
+  {
+    tabs.map((tab, i) => (
+      <div data-code-panel={i} {...(i > 0 ? { hidden: true } : {})}>
+        <Code
+          code={tab.code}
+          lang={tab.lang}
+          themes={{ light: 'github-light', dark: 'github-dark-dimmed' }}
+          class="!m-0 !rounded-none !border-0 p-3.5 font-mono text-[13px] leading-[1.7]"
+        />
+      </div>
+    ))
+  }
+</div>

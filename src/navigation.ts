@@ -1,11 +1,9 @@
 import { getPermalink } from './utils/permalinks';
 import { nav, footer } from './i18n/translations';
 
-const hrefs = [
-  getPermalink('/blog'),
-  getPermalink('/research'),
-  getPermalink('/docs'),
-];
+// /impact is hidden for now: its page lives at src/pages/_impact.astro (not built). To restore,
+// rename it back and put 'Impact' / 'Ефектът от BgGPT' and this link back at the front.
+const hrefs = [getPermalink('/blog'), getPermalink('/news'), getPermalink('/research'), getPermalink('/docs')];
 
 export const headerData = {
   links: nav.en.links.map((text, i) => ({
@@ -13,11 +11,19 @@ export const headerData = {
     href: hrefs[i],
     i18nKey: `nav.${i}`,
   })),
-  actions: [{ text: nav.en.cta, href: 'mailto:bggpt@insait.ai', i18nKey: 'nav.cta' }],
+  // Contact lives in the footer; the header action opens the chat.
+  actions: [
+    {
+      text: nav.en.cta,
+      href: 'https://bggpt.ai',
+      target: '_blank',
+      icon: 'tabler:message-chatbot',
+      i18nKey: 'nav.cta',
+    },
+  ],
 };
 
-const huggingFaceHref =
-  'https://huggingface.co/collections/INSAIT-Institute/bggpt-gemma-3-685a5c099b4f0c4977f46488';
+const huggingFaceHref = 'https://huggingface.co/collections/INSAIT-Institute/bggpt-4';
 
 export const footerDataEn = {
   links: [

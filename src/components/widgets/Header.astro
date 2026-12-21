@@ -4,10 +4,8 @@ import Logo from '~/components/Logo.astro';
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import ToggleLanguage from '~/components/common/ToggleLanguage.astro';
 import ToggleMenu from '~/components/common/ToggleMenu.astro';
-import Button from '~/components/ui/Button.astro';
 
-import { getHomePermalink } from '~/utils/permalinks';
-import { trimSlash, getAsset } from '~/utils/permalinks';
+import { getHomePermalink, trimSlash } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
 
 interface Link {
@@ -18,154 +16,88 @@ interface Link {
   i18nKey?: string;
 }
 
-interface MenuLink extends Link {
-  links?: Array<MenuLink>;
-}
-
 export interface Props {
   id?: string;
-  links?: Array<MenuLink>;
-  actions?: Array<CallToAction>;
+  links?: Array<Link>;
+  actions?: Array<CallToAction & { i18nKey?: string }>;
   isSticky?: boolean;
-  isDark?: boolean;
-  isFullWidth?: boolean;
   showToggleTheme?: boolean;
-  showRssFeed?: boolean;
-  position?: string;
 }
 
-const {
-  id = 'header',
-  links = [],
-  actions = [],
-  isSticky = false,
-  isDark = false,
-  isFullWidth = false,
-  showToggleTheme = false,
-  showRssFeed = false,
-  position = 'center',
-} = Astro.props;
+const { id = 'header', links = [], actions = [], isSticky = false, showToggleTheme = false } = Astro.props;
 
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
+const isActive = (href?: string) =>
+  !!href && href !== '/' && (currentPath === href || currentPath.startsWith(`${href}/`));
 ---
 
 <header
   class:list={[
-    { sticky: isSticky, relative: !isSticky, dark: isDark },
-    'top-0 z-40 flex-none mx-auto w-full border-b border-gray-50/0 transition-[opacity] ease-in-out',
+    { sticky: isSticky, relative: !isSticky },
+    'top-0 z-40 flex-none w-full border-b border-line bg-app/90 backdrop-blur',
   ]}
   {...isSticky ? { 'data-aw-sticky-header': true } : {}}
   {...id ? { id } : {}}
 >
-  <div class="absolute inset-0"></div>
-  <div
-    class:list={[
-      'relative text-default py-3 px-3 md:px-6 mx-auto w-full',
-      {
-        'md:flex md:justify-between': position !== 'center',
-      },
-      {
-        'md:grid md:grid-cols-3 md:items-center': position === 'center',
-      },
-      {
-        'max-w-7xl': !isFullWidth,
-      },
-    ]}
-  >
-    <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
-      <a class="flex items-center" href={getHomePermalink()}>
-        <Logo />
-      </a>
-      <div class="flex items-center md:hidden">
-        <ToggleMenu />
-      </div>
-    </div>
+  <div class="mx-auto flex h-16 w-full max-w-site items-center gap-6 px-4 lg:px-6">
+    <a class="flex flex-none items-center" href={getHomePermalink()} aria-label="BgGPT">
+      <Logo />
+    </a>
+
     <nav
-      class="items-center w-full md:w-auto hidden md:flex md:mx-5 text-default overflow-y-auto overflow-x-hidden md:overflow-y-visible md:overflow-x-auto md:justify-self-center"
+      class="hidden flex flex-col overflow-y-auto lg:static lg:ml-4 lg:flex lg:flex-row lg:items-center lg:overflow-visible lg:!border-0 lg:!bg-transparent lg:!p-0"
       aria-label="Main navigation"
     >
-      <ul
-        class="flex flex-col md:flex-row md:self-center w-full md:w-auto text-xl md:text-[0.9375rem] tracking-[0.01rem] font-medium md:justify-center"
-      >
+      <ul class="flex flex-col gap-0.5 lg:flex-row lg:items-center">
         {
-          links.map(({ text, href, links, i18nKey }) => (
-            <li class={links?.length ? 'dropdown' : ''}>
-              {links?.length ? (
-                <>
-                  <button
-                    type="button"
-                    class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap"
-                  >
-                    <span {...(i18nKey ? { 'data-i18n': i18nKey } : {})}>{text}</span>{' '}
-                    <Icon name="tabler:chevron-down" class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden md:inline" />
-                  </button>
-                  <ul class="dropdown-menu md:backdrop-blur-md dark:md:bg-dark rounded md:absolute pl-4 md:pl-0 md:hidden font-medium md:bg-white/90 md:min-w-[200px] drop-shadow-xl">
-                    {links.map(({ text: text2, href: href2 }) => (
-                      <li>
-                        <a
-                          class:list={[
-                            'first:rounded-t last:rounded-b md:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-no-wrap',
-                            { 'aw-link-active': href2 === currentPath },
-                          ]}
-                          href={href2}
-                        >
-                          {text2}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
+          links.map(({ text, href, i18nKey }) => {
+            const active = isActive(href);
+            return (
+              <li>
                 <a
                   class:list={[
-                    'hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap',
-                    { 'aw-link-active': href === currentPath },
+                    'flex h-12 items-center whitespace-nowrap rounded-lg px-3 text-lg transition-colors lg:h-10 lg:text-base',
+                    active
+                      ? 'bg-surface font-medium text-ink shadow-sm ring-1 ring-line'
+                      : 'text-ink-2 hover:bg-ink/5 hover:text-ink',
                   ]}
                   href={href}
+                  {...(active ? { 'aria-current': 'page' } : {})}
                   {...(i18nKey ? { 'data-i18n': i18nKey } : {})}
                 >
                   {text}
                 </a>
-              )}
-            </li>
-          ))
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
+
     <div
-      class:list={[
-        { 'ml-auto rtl:ml-0 rtl:mr-auto': position === 'left' },
-        'hidden md:self-center md:flex items-center md:mb-0 fixed w-full md:w-auto md:static justify-end left-0 rtl:left-auto rtl:right-0 bottom-0 p-3 md:p-0 md:justify-self-end',
-      ]}
+      class="fixed bottom-0 left-0 hidden flex w-full items-center justify-between gap-1 p-3 lg:static lg:ml-auto lg:flex lg:w-auto lg:justify-end lg:!border-0 lg:!bg-transparent lg:p-0"
+      data-header-actions
     >
-      <div class="items-center flex justify-between w-full md:w-auto gap-2">
-        <div class="flex">
-          <ToggleLanguage />
-          {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 md:w-5 md:h-5 md:inline-block" />}
-          {
-            showRssFeed && (
-              <a
-                class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                aria-label="RSS Feed"
-                href={getAsset('/rss.xml')}
-              >
-                <Icon name="tabler:rss" class="w-5 h-5" />
-              </a>
-            )
-          }
-        </div>
-        {
-          actions?.length ? (
-            <span class="ml-4 rtl:ml-0 rtl:mr-4">
-              {actions.map(({ i18nKey, ...btnProps }) => (
-                <Button {...btnProps} {...(i18nKey ? { 'data-i18n': i18nKey } : {})} class="ml-2 py-2 px-4 md:py-2.5 md:px-6 font-semibold shadow-none text-sm w-auto" />
-              ))}
-            </span>
-          ) : (
-            ''
-          )
-        }
+      <div class="flex items-center gap-1">
+        <ToggleLanguage />
+        {showToggleTheme && <ToggleTheme />}
       </div>
+      {
+        actions.map(({ text, href, target, icon, i18nKey }) => (
+          <a
+            href={href}
+            {...(target ? { target, rel: 'noopener noreferrer' } : {})}
+            class="ml-2 inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/30 bg-surface px-4 text-base font-medium text-ink transition-colors hover:border-ink/50 hover:bg-selected"
+          >
+            {icon && <Icon name={icon} class="h-5 w-5 flex-none" />}
+            <span {...(i18nKey ? { 'data-i18n': i18nKey } : {})}>{text}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="ml-auto flex items-center lg:hidden">
+      <ToggleMenu />
     </div>
   </div>
 </header>

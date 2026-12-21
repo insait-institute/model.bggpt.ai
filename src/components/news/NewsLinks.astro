@@ -1,0 +1,38 @@
+---
+import { Icon } from 'astro-icon/components';
+import { news, type OrgId } from '~/data/news';
+
+/** Compact list of links to the news articles about one organisation (used in the /impact stories). */
+export interface Props {
+  org: OrgId;
+  lang: 'en' | 'bg';
+}
+
+const { org, lang } = Astro.props;
+const list = news.filter((n) => n.orgs?.includes(org));
+---
+
+{
+  list.length > 0 && (
+    <ul class="mt-auto flex flex-col gap-2 border-t border-line pt-4">
+      {list.map((item) => (
+        <li>
+          <a
+            href={item[lang].href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-start gap-1.5 text-sm text-ink"
+          >
+            <span>
+              {item[lang].source && <span class="text-muted">{item[lang].source} · </span>}
+              <span class="underline decoration-line-strong underline-offset-[3px] group-hover:decoration-ink">
+                {item[lang].title}
+              </span>
+            </span>
+            <Icon name="tabler:arrow-up-right" class="mt-0.5 h-3.5 w-3.5 flex-none" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
