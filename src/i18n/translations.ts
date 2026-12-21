@@ -55,7 +55,7 @@ export const home = {
     intro: {
       lead: '<strong>BgGPT</strong> is a series of free, open-weight AI models for the Bulgarian language. Built by <strong>INSAIT</strong> for Bulgarian citizens, businesses and institutions.',
       impact:
-        'BgGPT is already used by government institutions, municipalities and companies in their everyday work. BgGPT is an important step towards Bulgaria’s technological independence in AI – with sovereign models that know Bulgarian and stay under the control of those who use them.',
+        'BgGPT is already used by government institutions, municipalities and companies in their everyday work: the models have been downloaded more than 450,000 times from Hugging Face, and the chat assistant has answered more than 12 million requests. BgGPT is an important step towards Bulgaria’s technological independence in AI – with sovereign models that know Bulgarian and stay under the control of those who use them.',
     },
     pillarsEyebrow: 'The advantages of BgGPT',
     pillars: [
@@ -94,7 +94,7 @@ export const home = {
     intro: {
       lead: '<strong>BgGPT</strong> е серия безплатни отворени AI модели за български език. Създадени от <strong>INSAIT</strong> за българските граждани, бизнес и институции.',
       impact:
-        'BgGPT вече се използва от държавни институции, общини и компании в ежедневната им работа. BgGPT е важна стъпка към технологичната независимост на България в областта на изкуствения интелект – със суверенни модели, които знаят български и остават под контрола на организациите, които ги използват.',
+        'BgGPT вече се използва от държавни институции, общини и компании в ежедневната им работа – моделите са изтеглени над 450 000 пъти от Hugging Face, а чат асистентът е отговорил на над 12 милиона заявки. BgGPT е важна стъпка към технологичната независимост на България в областта на изкуствения интелект – със суверенни модели, които знаят български и остават под контрола на организациите, които ги използват.',
     },
     pillarsEyebrow: 'Предимствата на BgGPT',
     pillars: [
