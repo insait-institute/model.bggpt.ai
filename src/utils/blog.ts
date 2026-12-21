@@ -57,6 +57,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     draft = false,
     metadata = {},
     lang = 'en',
+    alsoListedIn = [],
     translatedWithBgGPT = true,
   } = data;
 
@@ -95,6 +96,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
 
     draft: draft,
     lang: lang,
+    alsoListedIn: alsoListedIn,
     translatedWithBgGPT: translatedWithBgGPT,
 
     metadata,
@@ -141,7 +143,7 @@ export const fetchPosts = async (lang?: 'en' | 'bg'): Promise<Array<Post>> => {
   }
 
   if (lang) {
-    return _posts.filter((post) => post.lang === lang);
+    return _posts.filter((post) => post.lang === lang || post.alsoListedIn?.includes(lang));
   }
 
   return _posts;

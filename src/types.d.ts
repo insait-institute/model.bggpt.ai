@@ -24,6 +24,8 @@ export interface Post {
   image?: ImageMetadata | string;
   /** false = the image is only the card and link preview, not shown at the top of the post. */
   showImage?: boolean;
+  /** Other languages whose blog list also shows this post. */
+  alsoListedIn?: Array<'en' | 'bg'>;
 
   /**  */
   category?: Taxonomy;

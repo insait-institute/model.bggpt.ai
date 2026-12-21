@@ -63,6 +63,8 @@ const postCollection = defineCollection({
     tags: z.array(z.string()).optional(),
     author: z.string().optional(),
     lang: z.enum(['en', 'bg']).optional().default('en'),
+    /** Other languages whose blog list also shows this post. */
+    alsoListedIn: z.array(z.enum(['en', 'bg'])).optional(),
     translatedWithBgGPT: z.boolean().default(true),
 
     metadata: metadataDefinition(),
