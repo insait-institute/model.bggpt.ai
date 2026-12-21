@@ -62,7 +62,7 @@ export const home = {
       {
         icon: 'lucide:brain',
         title: 'Powerful',
-        text: 'State-of-the-art performance on tasks related to Bulgaria, on par with or better than models that are 10–100× larger. Trained to reason directly in Bulgarian, with tool-use and multi-step task execution capabilities, enabling the development of AI agents and the automation of workflows.',
+        text: 'State-of-the-art performance on Bulgarian tasks, on par with or better than models that are 10–100× larger. Trained to reason directly in Bulgarian, with tool-use and multi-step task execution capabilities, enabling the development of AI agents and the automation of workflows.',
       },
       {
         icon: 'lucide:cpu',
@@ -101,7 +101,7 @@ export const home = {
       {
         icon: 'lucide:brain',
         title: 'Мощни',
-        text: 'Постигат водещи резултати при задачи, свързани с България, съпоставими с или по-добри от тези на модели, които са 10–100 пъти по-големи. Разсъждават директно на български, използват инструменти и изпълняват многоетапни задачи, позволявайки разработването на AI агенти и автоматизацията на работни процеси.',
+        text: 'Постигат водещи резултати при задачи на български, съпоставими с или по-добри от тези на модели, които са 10–100 пъти по-големи. Разсъждават директно на български, използват инструменти и изпълняват многоетапни задачи, позволявайки разработването на AI агенти и автоматизацията на работни процеси.',
       },
       {
         icon: 'lucide:cpu',
