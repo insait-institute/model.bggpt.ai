@@ -47,7 +47,7 @@ export const home = {
   en: {
     title: 'Powerful and cost-efficient<br />AI for Bulgaria',
     announcement: {
-      text: 'A new family of agentic AI models that, on Bulgarian tasks, outperform open models up to 100× their size – capable and compact, available for free through an API and deployable on consumer hardware.',
+      text: 'A new family of AI models that, on Bulgarian tasks, outperform open models up to 100× their size – capable and compact, available for free through an API and deployable on consumer hardware.',
       readMore: 'Read more',
       api: 'Get <span class="text-accent">API</span> Access',
       download: 'Download',
@@ -86,7 +86,7 @@ export const home = {
   bg: {
     title: 'Мощен и икономичен<br />изкуствен интелект за България',
     announcement: {
-      text: 'Ново семейство агентни AI модели, които при задачи на български превъзхождат отворени модели, по-големи от тях до 100 пъти – способни и компактни, достъпни безплатно през API и подходящи за внедряване на потребителски хардуер.',
+      text: 'Ново семейство AI модели, които при задачи на български превъзхождат отворени модели, по-големи от тях до 100 пъти – способни и компактни, достъпни безплатно през API и подходящи за внедряване на потребителски хардуер.',
       readMore: 'Прочети повече',
       api: 'Заяви <span class="text-accent">API</span> достъп',
       download: 'Изтегли',
