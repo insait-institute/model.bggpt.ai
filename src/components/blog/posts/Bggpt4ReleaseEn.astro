@@ -1,0 +1,47 @@
+---
+/**
+ * The body of the BgGPT 4 release post in English, as written in its source document: inline SVG charts,
+ * KaTeX maths and wide tables, which Markdown cannot hold. The MDX post (src/data/post/bggpt-4-release-en.mdx)
+ * carries the title, excerpt and metadata and renders this component.
+ */
+import 'katex/dist/katex.min.css';
+import '~/assets/styles/bggpt4-post.css';
+import body from './bggpt-4-release-en.html?raw';
+---
+
+<div class="bggpt4-post" set:html={body} />
+
+<script>
+  // Collapsible model groups in the two results tables, from the source document.
+  (function () {
+    function init() {
+      var rows = document.querySelectorAll('#table-overall tbody tr.grp, #table-english tbody tr.grp');
+      rows.forEach(function (g) {
+        var span = g.querySelector('th span');
+        if (!span) return;
+        var th = g.querySelector('th'),
+          td1 = th.nextElementSibling;
+        if (td1 && td1.tagName === 'TD') {
+          td1.remove();
+          th.colSpan = 2;
+        }
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'grp-toggle';
+        b.setAttribute('aria-expanded', 'true');
+        b.textContent = span.textContent;
+        span.textContent = '';
+        span.appendChild(b);
+        b.addEventListener('click', function () {
+          var open = b.getAttribute('aria-expanded') === 'true';
+          b.setAttribute('aria-expanded', open ? 'false' : 'true');
+          for (var r = g.nextElementSibling; r && !r.classList.contains('grp'); r = r.nextElementSibling) {
+            r.hidden = open;
+          }
+        });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>

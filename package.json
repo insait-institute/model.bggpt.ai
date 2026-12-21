@@ -30,6 +30,7 @@
     "astro": "^5.12.9",
     "astro-embed": "^0.9.0",
     "astro-icon": "^1.1.5",
+    "katex": "^0.19.1",
     "limax": "4.1.0",
     "lodash.merge": "^4.6.2",
     "micromark": "4.0.2",

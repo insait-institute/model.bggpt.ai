@@ -8,7 +8,8 @@ export const readingTimeRemarkPlugin: RemarkPlugin = () => {
     const textOnPage = toString(tree);
     const readingTime = Math.ceil(getReadingTime(textOnPage).minutes);
 
-    if (typeof file?.data?.astro?.frontmatter !== 'undefined') {
+    // A post whose body is not Markdown (e.g. an embedded component) sets readingTime in its frontmatter.
+    if (typeof file?.data?.astro?.frontmatter !== 'undefined' && !file.data.astro.frontmatter.readingTime) {
       file.data.astro.frontmatter.readingTime = readingTime;
     }
   };
