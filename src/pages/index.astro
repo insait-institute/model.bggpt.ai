@@ -3,14 +3,13 @@ import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import Image from '~/components/common/Image.astro';
 import { home } from '~/i18n/translations';
+import { MODELS_POST_HREF } from '~/data/models';
 import logoBright from '~/assets/images/logo-plain-bright.svg';
 import logoDark from '~/assets/images/logo-plain-dark.svg';
 
 const apiRequestHref = 'https://bggpt.ai/contact?upgrade=true';
 const huggingFaceHref = 'https://huggingface.co/collections/INSAIT-Institute/bggpt-4';
-
-// TODO: point to the BgGPT 4 announcement post once it is published.
-const announcementHref = '/blog';
+import { MODELS_POST_HREF } from '~/data/models';
 const downloadHref = huggingFaceHref;
 
 const appStoreImg = '~/assets/images/app-store.png';
@@ -79,7 +78,7 @@ const pillApi = `${pill} border-accent text-ink hover:bg-accent/5`;
                 </p>
               </div>
               <div class="mt-6 flex flex-col items-center gap-2.5 sm:flex-row">
-                <a href={announcementHref} class={pillNeutral}>
+                <a href={MODELS_POST_HREF[lang]} class={pillNeutral}>
                   {t.announcement.readMore}
                 </a>
                 <a
