@@ -129,8 +129,7 @@ export const apiModels: ApiModel[] = [
 ];
 
 /** The BgGPT 4 release post, per language. */
-// The Bulgarian post is hidden for now, so Bulgarian pages link to the English one.
-export const MODELS_POST_HREF = { en: '/blog/bggpt-4-release-en', bg: '/blog/bggpt-4-release-en' };
+export const MODELS_POST_HREF = { en: '/blog/bggpt-4-release-en', bg: '/blog/bggpt-4-release-bg' };
 
 /** The model used in the code examples. */
 export const DEFAULT_MODEL = apiModels[0];
